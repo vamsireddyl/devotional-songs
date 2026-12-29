@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>భక్తి పాటలు</title>
+<style>
+  :root{
+    --bg:#fff7ec;
+    --card:#ffffff;
+    --text:#3a2a1a;
+    --muted:#8a7760;
+    --playing:#fcefdc;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Telugu","Noto Sans",sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+  }
+  header{text-align:center;padding:26px 16px 10px;}
+  header .om{font-size:34px;line-height:1;color:#c75b12;}
+  header h1{margin:6px 0 2px;font-size:28px;font-weight:700;}
+  header p{margin:0;color:var(--muted);font-size:15px;}
+
+  .wrap{max-width:640px;margin:0 auto;padding:0 14px 170px;}
+
+  /* Category card */
+  .cat{
+    background:var(--card);
+    border:1px solid #efe2cf;
+    border-radius:18px;
+    margin-top:14px;
+    overflow:hidden;
+  }
+  .cat-head{
+    display:flex;align-items:center;gap:16px;
+    padding:14px 16px;cursor:pointer;user-select:none;
+  }
+  .emblem{
+    width:68px;height:68px;flex:0 0 68px;border-radius:50%;
+    overflow:hidden;background:#f3e7d4;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .emblem svg,.emblem img{width:100%;height:100%;display:block;object-fit:cover;}
+  .cat-name{flex:1;font-size:22px;font-weight:700;line-height:1.3;}
+  .cat-sub{font-size:13px;color:var(--muted);font-weight:500;margin-top:2px;}
+  .chev{font-size:20px;color:var(--muted);transition:transform .2s;}
+  .cat.open .chev{transform:rotate(180deg);}
+
+  .songs{display:none;padding:0 12px 10px;}
+  .cat.open .songs{display:block;}
+  .song{
+    display:flex;align-items:center;gap:12px;
+    padding:12px 12px;border-top:1px solid #f1e6d4;cursor:pointer;
+  }
+  .song:active{background:#faf1e2;}
+  .song.playing{background:var(--playing);}
+  .s-ico{
+    width:38px;height:38px;flex:0 0 38px;border-radius:50%;
+    background:#c75b12;color:#fff;font-size:16px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .song.playing .s-ico{background:#9c450a;}
+  .s-title{font-size:18px;font-weight:600;flex:1;line-height:1.35;}
+  .empty{color:var(--muted);font-size:15px;padding:14px 12px;border-top:1px solid #f1e6d4;}
+
+  /* Player bar */
+  .bar{
+    position:fixed;left:0;right:0;bottom:0;background:var(--card);
+    border-top:1px solid #efe2cf;box-shadow:0 -6px 20px rgba(0,0,0,.06);
+    padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+  }
+  .bar-inner{max-width:640px;margin:0 auto;}
+  .now{font-size:16px;font-weight:600;text-align:center;margin-bottom:10px;min-height:22px;}
+  .seek{width:100%;height:28px;accent-color:#c75b12;}
+  .times{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:-4px;}
+  .controls{display:flex;align-items:center;justify-content:center;gap:26px;margin-top:8px;}
+  .controls button{border:none;background:none;cursor:pointer;color:var(--text);font-size:30px;padding:6px;}
+  .controls .big{width:64px;height:64px;border-radius:50%;background:#c75b12;color:#fff;font-size:28px;
+    display:flex;align-items:center;justify-content:center;}
+</style>
+</head>
+<body>
+  <header>
+    <div class="om">ॐ</div>
+    <h1>భక్తి పాటలు</h1>
+    <p>దేవుని ఎంచుకోండి &middot; పాటను నొక్కి వినండి</p>
+  </header>
+
+  <div class="wrap"><div id="cats"></div></div>
+
+  <div class="bar">
+    <div class="bar-inner">
+      <div class="now" id="now">— పాట ఎంచుకోండి —</div>
+      <input type="range" class="seek" id="seek" value="0" min="0" max="100" step="0.1" />
+      <div class="times"><span id="cur">0:00</span><span id="dur">0:00</span></div>
+      <div class="controls">
+        <button id="prev" title="Previous">⏮</button>
+        <button class="big" id="playpause" title="Play / Pause">▶</button>
+        <button id="next" title="Next">⏭</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* =========================================================
+   DEITY CATEGORIES  (edit the Telugu names here if you like)
+   ========================================================= */
+const gods = [
+  { id:"ganesha", te:"గణేశుడు",          color:"#c75b12" },
+  { id:"lalitha", te:"లలితా అమ్మవారు",   color:"#b0186a" },
+  { id:"shiva",   te:"శివుడు",           color:"#2a6f8e" },
+  { id:"vishnu",  te:"విష్ణువు",          color:"#2e7d32" },
+  { id:"hanuman", te:"హనుమంతుడు",        color:"#d2691e" }
+];
+
+/* =========================================================
+   SONGS  — add your songs here, one line each.
+     god   : which category (must match an id above)
+     title : name shown on screen (Telugu is fine)
+     file  : the exact .mp3 filename, placed in this folder
+   Example:
+     { god:"ganesha", title:"వినాయక స్తోత్రం", file:"ganesha-01.mp3" },
+   ========================================================= */
+const songs = [
+  // (no songs yet — add them above this line)
+];
+
+/* ---- To show a real PHOTO instead of the emblem icon: ----
+   make a folder called  images  next to this file, and add
+   ganesha.jpg, lalitha.jpg, shiva.jpg, vishnu.jpg, hanuman.jpg
+   They will appear automatically.                           */
+
+/* ---------- original emblem icons (copyright-free) ---------- */
+function emblem(g){
+  const c=g.color, W='#ffffff';
+  const bg=`<circle cx="50" cy="50" r="50" fill="${c}"/>`;
+  let s='';
+  if(g.id==='ganesha'){
+    s=`<text x="50" y="70" text-anchor="middle" font-size="58" fill="${W}"
+         font-family="'Noto Sans Devanagari',serif">ॐ</text>`;
+  } else if(g.id==='lalitha'){
+    s=`<g fill="none" stroke="${W}" stroke-width="2.4" stroke-linejoin="round">
+         <polygon points="50,22 74,64 26,64"/>
+         <polygon points="50,78 74,36 26,36"/>
+         <polygon points="50,33 64,60 36,60"/>
+         <polygon points="50,67 64,40 36,40"/>
+       </g><circle cx="50" cy="50" r="3" fill="${W}"/>`;
+  } else if(g.id==='shiva'){
+    s=`<g fill="none" stroke="${W}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+         <path d="M33 44 H67"/><path d="M34 44 V24"/><path d="M50 44 V14"/>
+         <path d="M66 44 V24"/><path d="M50 44 V84"/>
+       </g>`;
+  } else if(g.id==='vishnu'){
+    s=`<g fill="none" stroke="${W}" stroke-width="3">
+         <circle cx="50" cy="50" r="24"/><circle cx="50" cy="50" r="9"/>
+         <line x1="50" y1="26" x2="50" y2="74"/><line x1="26" y1="50" x2="74" y2="50"/>
+         <line x1="33" y1="33" x2="67" y2="67"/><line x1="67" y1="33" x2="33" y2="67"/>
+       </g>`;
+  } else if(g.id==='hanuman'){
+    s=`<g fill="${W}">
+         <circle cx="50" cy="30" r="15"/>
+         <rect x="47" y="40" width="6" height="34" rx="3"/>
+         <rect x="41" y="72" width="18" height="8" rx="4"/>
+       </g>`;
+  }
+  return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">${bg}${s}</svg>`;
+}
+
+/* ---------------- render categories ---------------- */
+const catsEl=document.getElementById('cats');
+const nowEl=document.getElementById('now');
+const seekEl=document.getElementById('seek');
+const curEl=document.getElementById('cur');
+const durEl=document.getElementById('dur');
+const ppEl=document.getElementById('playpause');
+const audio=new Audio();
+const flat=[]; // playback order across all categories
+let current=-1;
+
+function fmt(t){if(!isFinite(t))return"0:00";const m=Math.floor(t/60),s=Math.floor(t%60);return m+":"+(s<10?"0":"")+s;}
+
+gods.forEach(g=>{
+  const list=songs.filter(s=>s.god===g.id);
+  const cat=document.createElement('div');cat.className='cat';
+
+  const head=document.createElement('div');head.className='cat-head';
+  const emb=document.createElement('div');emb.className='emblem';
+  const img=new Image();img.alt=g.te;img.src='images/'+g.id+'.jpg';
+  img.onerror=()=>{emb.innerHTML=emblem(g);};
+  emb.appendChild(img);
+  const nameWrap=document.createElement('div');nameWrap.style.flex='1';
+  nameWrap.innerHTML='<div class="cat-name">'+g.te+'</div>'+
+                     '<div class="cat-sub">'+(list.length?list.length+' పాటలు':'పాటలు త్వరలో')+'</div>';
+  const chev=document.createElement('div');chev.className='chev';chev.textContent='▾';
+  head.append(emb,nameWrap,chev);
+
+  const songsEl=document.createElement('div');songsEl.className='songs';
+  if(list.length===0){
+    const e=document.createElement('div');e.className='empty';
+    e.textContent='ఇక్కడ పాటలు చేర్చబడతాయి';
+    songsEl.appendChild(e);
+  } else {
+    list.forEach(song=>{
+      const idx=flat.length; flat.push(song);
+      const row=document.createElement('div');row.className='song';row.dataset.i=idx;
+      row.innerHTML='<div class="s-ico">▶</div><div class="s-title"></div>';
+      row.querySelector('.s-title').textContent=song.title;
+      row.addEventListener('click',e=>{e.stopPropagation();playIndex(idx);});
+      songsEl.appendChild(row);
+    });
+  }
+
+  head.addEventListener('click',()=>cat.classList.toggle('open'));
+  cat.append(head,songsEl);
+  catsEl.appendChild(cat);
+});
+
+/* ---------------- playback ---------------- */
+function rowEls(){return [...document.querySelectorAll('.song')];}
+function highlight(){
+  rowEls().forEach(r=>{
+    const on=+r.dataset.i===current;
+    r.classList.toggle('playing',on);
+    r.querySelector('.s-ico').textContent=(on&&!audio.paused)?'❚❚':'▶';
+  });
+}
+function playIndex(i){
+  if(i<0||i>=flat.length)return;
+  if(i===current){audio.paused?audio.play().catch(()=>{}):audio.pause();return;}
+  current=i;audio.src=flat[i].file;audio.play().catch(()=>{});
+  nowEl.textContent=flat[i].title;highlight();
+}
+document.getElementById('prev').onclick=()=>{if(flat.length)playIndex((current-1+flat.length)%flat.length);};
+document.getElementById('next').onclick=()=>{if(flat.length)playIndex((current+1)%flat.length);};
+ppEl.onclick=()=>{if(current===-1){if(flat.length)playIndex(0);}else{audio.paused?audio.play().catch(()=>{}):audio.pause();}};
+
+audio.addEventListener('ended',()=>{if(current<flat.length-1)playIndex(current+1);else highlight();});
+audio.addEventListener('play',()=>{ppEl.textContent='❚❚';highlight();});
+audio.addEventListener('pause',()=>{ppEl.textContent='▶';highlight();});
+audio.addEventListener('timeupdate',()=>{
+  if(audio.duration){seekEl.value=(audio.currentTime/audio.duration)*100;
+    curEl.textContent=fmt(audio.currentTime);durEl.textContent=fmt(audio.duration);}
+});
+seekEl.addEventListener('input',()=>{if(audio.duration)audio.currentTime=(seekEl.value/100)*audio.duration;});
+</script>
+</body>
+</html>
