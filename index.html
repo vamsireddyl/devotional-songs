@@ -10,104 +10,99 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-telugu/700.css" />
 <style>
   :root{
-    --cream:#fdf6ea;
-    --cream2:#fbeccf;
-    --saffron:#d9661f;
-    --saffron-d:#b24a12;
-    --gold:#c8962f;
-    --gold-l:#e8c56a;
-    --ink:#4a2414;
-    --muted:#9b8060;
-    --line:#f0e0c6;
+    --bg:#fbf6ec;
+    --maroon:#6e1423;
+    --maroon-d:#520f1b;
+    --gold:#b8860b;
+    --gold-l:#d4af37;
+    --gold-soft:#eadaa6;
+    --ink:#3a1d14;
+    --muted:#9a7c63;
+    --line:#ece0c8;
     --card:#fffdf8;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
   body{
-    margin:0;color:var(--ink);
-    background:
-      radial-gradient(1200px 500px at 50% -200px, #ffe9c6 0%, rgba(255,233,198,0) 70%),
-      var(--cream);
+    margin:0;color:var(--ink);background:var(--bg);
     font-family:"Noto Serif Telugu","Noto Sans Telugu",Georgia,"Times New Roman",serif;
     -webkit-font-smoothing:antialiased;
   }
 
   /* ---------- header ---------- */
-  header{position:relative;text-align:center;padding:34px 16px 18px;overflow:hidden;}
-  .mandala{
-    position:absolute;top:-120px;left:50%;transform:translateX(-50%);
-    width:360px;height:360px;opacity:.10;pointer-events:none;color:var(--gold);
+  header{
+    position:relative;text-align:center;overflow:hidden;color:#fff;
+    padding:30px 16px 26px;
+    background:linear-gradient(160deg,#7d1c2d 0%,#601320 55%,#4c0e19 100%);
+    border-bottom:3px solid var(--gold-l);
   }
+  .mandala{position:absolute;top:-130px;left:50%;transform:translateX(-50%);
+    width:380px;height:380px;opacity:.08;pointer-events:none;color:#f0d890;}
   .om-badge{
-    position:relative;width:76px;height:76px;margin:0 auto 10px;border-radius:50%;
+    position:relative;width:74px;height:74px;margin:0 auto 12px;border-radius:50%;
     display:flex;align-items:center;justify-content:center;
-    background:linear-gradient(145deg,var(--saffron),var(--gold));
-    box-shadow:0 8px 22px rgba(201,120,40,.35),inset 0 2px 6px rgba(255,255,255,.4);
-    color:#fff;font-size:40px;line-height:1;
+    background:linear-gradient(145deg,#f0d272,#b8860b);color:#5a0f1c;font-size:38px;line-height:1;
+    box-shadow:0 6px 18px rgba(0,0,0,.35),inset 0 2px 6px rgba(255,255,255,.55);
   }
   header h1{
-    position:relative;margin:4px 0 4px;font-size:30px;font-weight:700;letter-spacing:.3px;
-    background:linear-gradient(90deg,var(--saffron-d),var(--saffron),var(--gold));
-    -webkit-background-clip:text;background-clip:text;color:transparent;
+    position:relative;margin:2px 0 4px;font-size:31px;font-weight:700;letter-spacing:.4px;
+    background:linear-gradient(90deg,#d8ac44,#f6e6ad,#d4af37);
+    -webkit-background-clip:text;background-clip:text;color:#f3d58a;
   }
-  header p{position:relative;margin:0;color:var(--muted);font-size:15px;}
-  .rule{position:relative;width:120px;height:0;margin:12px auto 0;border-top:1.5px solid var(--gold-l);}
-  .rule::before{content:"❉";position:absolute;top:-13px;left:50%;transform:translateX(-50%);
-    color:var(--gold);background:var(--cream);padding:0 8px;font-size:14px;}
+  header p{position:relative;margin:0;color:#f0dcc0;font-size:15px;}
+  .rule{position:relative;width:140px;height:0;margin:14px auto 0;border-top:1px solid var(--gold-l);opacity:.85;}
+  .rule::before{content:"❉";position:absolute;top:-12px;left:50%;transform:translateX(-50%);
+    color:var(--gold-l);background:#5a111d;padding:0 10px;font-size:13px;}
 
-  .wrap{max-width:640px;margin:0 auto;padding:6px 14px 190px;}
+  .wrap{max-width:640px;margin:0 auto;padding:10px 14px 196px;}
 
   /* ---------- category cards ---------- */
   .cat{
-    background:var(--card);border:1px solid var(--line);border-radius:22px;
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
     margin-top:16px;overflow:hidden;
-    box-shadow:0 6px 18px rgba(120,70,20,.06);
-    opacity:0;transform:translateY(14px);
-    animation:rise .5s ease forwards;
+    box-shadow:0 4px 16px rgba(90,20,30,.07),inset 0 0 0 1px rgba(184,134,11,.08);
+    opacity:0;transform:translateY(12px);animation:rise .5s ease forwards;
   }
   @keyframes rise{to{opacity:1;transform:none;}}
-  .cat-head{display:flex;align-items:center;gap:16px;padding:16px;cursor:pointer;user-select:none;}
+  .cat-head{display:flex;align-items:center;gap:18px;padding:16px 18px;cursor:pointer;user-select:none;}
   .emblem{
-    width:72px;height:72px;flex:0 0 72px;border-radius:50%;overflow:hidden;
-    background:var(--cream2);
-    box-shadow:0 0 0 3px #fff,0 0 0 5px var(--c,var(--gold)),0 6px 14px rgba(0,0,0,.12);
+    width:72px;height:72px;flex:0 0 72px;border-radius:50%;overflow:hidden;background:var(--gold-soft);
+    box-shadow:0 0 0 2px #fff,0 0 0 4px var(--c,var(--gold-l)),0 5px 12px rgba(0,0,0,.14);
     display:flex;align-items:center;justify-content:center;
   }
   .emblem svg,.emblem img{width:100%;height:100%;display:block;object-fit:cover;}
   .emblem.photo{
-    width:80px;height:104px;flex:0 0 80px;border-radius:16px;
-    box-shadow:0 0 0 2px #fff,0 0 0 4px var(--c,var(--gold)),0 8px 18px rgba(0,0,0,.18);
+    width:94px;height:122px;flex:0 0 94px;border-radius:12px;
+    box-shadow:0 0 0 1px #fff,0 0 0 3px var(--gold-l),0 8px 20px rgba(0,0,0,.22);
   }
-  .emblem img,.np-emblem img{object-position:center 20%;}
-  .cat-name{flex:1;font-size:23px;font-weight:700;line-height:1.3;color:var(--ink);}
-  .cat-sub{font-size:13px;color:var(--muted);font-weight:600;margin-top:3px;
-    display:inline-flex;align-items:center;gap:6px;}
-  .dot{width:7px;height:7px;border-radius:50%;background:var(--c,var(--gold));display:inline-block;}
-  .chev{width:30px;height:30px;border-radius:50%;background:var(--cream2);color:var(--saffron-d);
+  .emblem img,.np-emblem img{object-position:center 18%;}
+  .cat-name{flex:1;font-size:24px;font-weight:700;line-height:1.3;color:var(--maroon);}
+  .cat-sub{font-size:13px;color:var(--muted);font-weight:600;margin-top:4px;
+    display:inline-flex;align-items:center;gap:7px;}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--gold-l);display:inline-block;}
+  .chev{width:30px;height:30px;border-radius:50%;background:#f7eccf;color:var(--maroon);
     display:flex;align-items:center;justify-content:center;font-size:15px;transition:transform .25s;}
   .cat.open .chev{transform:rotate(180deg);}
 
-  /* smooth accordion */
   .songs{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease;}
   .cat.open .songs{grid-template-rows:1fr;}
   .songs-inner{overflow:hidden;}
   .song{
-    display:flex;align-items:center;gap:14px;padding:14px 16px;cursor:pointer;
+    display:flex;align-items:center;gap:14px;padding:15px 18px;cursor:pointer;
     border-top:1px solid var(--line);transition:background .15s;
   }
-  .song:active{background:#faf0dd;}
-  .song.playing{background:linear-gradient(90deg,#fff5e3,#fffdf8);}
+  .song:active{background:#faf1dd;}
+  .song.playing{background:linear-gradient(90deg,#f8efd8,#fffdf8);box-shadow:inset 3px 0 0 var(--gold-l);}
   .s-ico{
     width:42px;height:42px;flex:0 0 42px;border-radius:50%;color:#fff;font-size:16px;
-    background:linear-gradient(145deg,var(--saffron),var(--gold));
+    background:linear-gradient(145deg,#8a1c2c,#6e1423);
     display:flex;align-items:center;justify-content:center;
-    box-shadow:0 3px 8px rgba(201,120,40,.3);
+    box-shadow:0 3px 8px rgba(90,20,30,.3),inset 0 0 0 1px rgba(212,175,55,.35);
   }
-  .s-title{font-size:18px;font-weight:600;flex:1;line-height:1.35;}
-  .empty{color:var(--muted);font-size:15px;padding:16px;border-top:1px solid var(--line);font-style:italic;}
+  .s-title{font-size:18px;font-weight:600;flex:1;line-height:1.35;color:var(--ink);}
+  .empty{color:var(--muted);font-size:15px;padding:16px 18px;border-top:1px solid var(--line);font-style:italic;}
 
-  /* equalizer bars on the playing row */
   .eq{display:flex;align-items:flex-end;gap:3px;height:18px;}
-  .eq span{width:3px;background:#fff;border-radius:2px;animation:eq .9s ease-in-out infinite;}
+  .eq span{width:3px;background:var(--gold-l);border-radius:2px;animation:eq .9s ease-in-out infinite;}
   .eq span:nth-child(2){animation-delay:.2s;}
   .eq span:nth-child(3){animation-delay:.4s;}
   .eq span:nth-child(4){animation-delay:.1s;}
@@ -116,30 +111,30 @@
   /* ---------- now-playing bar ---------- */
   .bar{
     position:fixed;left:0;right:0;bottom:0;
-    background:rgba(255,253,248,.92);backdrop-filter:blur(10px);
-    border-top:1px solid var(--line);box-shadow:0 -10px 30px rgba(120,70,20,.12);
+    background:rgba(255,253,248,.95);backdrop-filter:blur(10px);
+    border-top:2px solid var(--gold-l);box-shadow:0 -10px 30px rgba(90,20,30,.12);
     padding:12px 16px calc(12px + env(safe-area-inset-bottom));
   }
   .bar-inner{max-width:640px;margin:0 auto;}
   .np{display:flex;align-items:center;gap:14px;margin-bottom:10px;}
   .np-emblem{
-    width:54px;height:54px;flex:0 0 54px;border-radius:50%;overflow:hidden;background:var(--cream2);
-    box-shadow:0 0 0 2px #fff,0 0 0 4px var(--gold-l);
+    width:56px;height:56px;flex:0 0 56px;border-radius:50%;overflow:hidden;background:var(--gold-soft);
+    box-shadow:0 0 0 2px #fff,0 0 0 3px var(--gold-l);
   }
   .np-emblem svg,.np-emblem img{width:100%;height:100%;display:block;object-fit:cover;}
-  .np-emblem.spin{animation:spin 9s linear infinite;}
+  .np-emblem.spin{animation:spin 10s linear infinite;}
   @keyframes spin{to{transform:rotate(360deg);}}
   .np-text{flex:1;min-width:0;}
-  .now{font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .now{font-size:17px;font-weight:700;color:var(--maroon);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .np-sub{font-size:13px;color:var(--muted);font-weight:600;margin-top:1px;}
-  .seek{width:100%;height:26px;accent-color:var(--saffron);cursor:pointer;}
+  .seek{width:100%;height:26px;accent-color:var(--maroon);cursor:pointer;}
   .times{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:-4px;}
-  .controls{display:flex;align-items:center;justify-content:center;gap:30px;margin-top:6px;}
-  .controls button{border:none;background:none;cursor:pointer;color:var(--saffron-d);font-size:26px;padding:4px;}
+  .controls{display:flex;align-items:center;justify-content:center;gap:32px;margin-top:6px;}
+  .controls button{border:none;background:none;cursor:pointer;color:var(--maroon);font-size:26px;padding:4px;}
   .controls .big{
     width:66px;height:66px;border-radius:50%;color:#fff;font-size:27px;
-    background:linear-gradient(145deg,var(--saffron),var(--gold));
-    box-shadow:0 6px 16px rgba(201,120,40,.4);
+    background:linear-gradient(145deg,#8a1c2c,#6e1423);
+    box-shadow:0 6px 16px rgba(90,20,30,.4),inset 0 0 0 2px rgba(212,175,55,.5);
     display:flex;align-items:center;justify-content:center;
   }
   .controls .big:active{transform:scale(.96);}
@@ -156,10 +151,7 @@
     <svg class="mandala" viewBox="0 0 200 200" aria-hidden="true">
       <g fill="none" stroke="currentColor" stroke-width="1.2">
         <circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="74"/><circle cx="100" cy="100" r="54"/>
-        <g>
-          <!-- petals -->
-          <g id="pet"></g>
-        </g>
+        <g id="pet"></g>
       </g>
     </svg>
     <div class="om-badge">ॐ</div>
@@ -194,12 +186,12 @@
    DEITY CATEGORIES  (edit the Telugu names here if you like)
    ========================================================= */
 const gods = [
-  { id:"ganesha", te:"గణేశుడు",          color:"#d9661f" },
-  { id:"lalitha", te:"లలితా అమ్మవారు",   color:"#b0186a" },
-  { id:"shiva",   te:"శివుడు",           color:"#2a6f8e" },
-  { id:"vishnu",  te:"విష్ణువు",          color:"#2e7d32" },
-  { id:"venkateswara", te:"శ్రీ వేంకటేశ్వర స్వామి", color:"#3a51a8" },
-  { id:"hanuman", te:"హనుమంతుడు",        color:"#d2691e" }
+  { id:"ganesha", te:"గణేశుడు",          color:"#d4af37" },
+  { id:"lalitha", te:"లలితా అమ్మవారు",   color:"#d4af37" },
+  { id:"shiva",   te:"శివుడు",           color:"#d4af37" },
+  { id:"vishnu",  te:"విష్ణువు",          color:"#d4af37" },
+  { id:"venkateswara", te:"శ్రీ వేంకటేశ్వర స్వామి", color:"#d4af37" },
+  { id:"hanuman", te:"హనుమంతుడు",        color:"#d4af37" }
 ];
 
 /* =========================================================
@@ -222,9 +214,9 @@ const songs = [
    make a folder called  images  next to this file, and add
    ganesha.jpg, lalitha.jpg, shiva.jpg, vishnu.jpg, hanuman.jpg  */
 
-/* ---------- original emblem icons (copyright-free) ---------- */
+/* ---------- original emblem icons (fallback when no photo) ---------- */
 function emblem(g){
-  const c=g.color,W='#ffffff';
+  const c="#6e1423",W='#ffffff';
   const bg=`<circle cx="50" cy="50" r="50" fill="${c}"/>`;
   let s='';
   if(g.id==='ganesha'){
@@ -273,7 +265,7 @@ let current=-1;
 const godById={};gods.forEach(g=>godById[g.id]=g);
 const hasPhoto=new Set();
 
-npEmblem.innerHTML=`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#e8c56a"/><text x="50" y="70" text-anchor="middle" font-size="54" fill="#fff">ॐ</text></svg>`;
+npEmblem.innerHTML=`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#6e1423"/><text x="50" y="70" text-anchor="middle" font-size="54" fill="#d4af37">ॐ</text></svg>`;
 
 function fmt(t){if(!isFinite(t))return"0:00";const m=Math.floor(t/60),s=Math.floor(t%60);return m+":"+(s<10?"0":"")+s;}
 
