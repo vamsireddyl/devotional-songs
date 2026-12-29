@@ -69,6 +69,10 @@
     display:flex;align-items:center;justify-content:center;
   }
   .emblem svg,.emblem img{width:100%;height:100%;display:block;object-fit:cover;}
+  .emblem.photo{
+    width:80px;height:104px;flex:0 0 80px;border-radius:16px;
+    box-shadow:0 0 0 2px #fff,0 0 0 4px var(--c,var(--gold)),0 8px 18px rgba(0,0,0,.18);
+  }
   .cat-name{flex:1;font-size:23px;font-weight:800;line-height:1.3;color:var(--ink);}
   .cat-sub{font-size:13px;color:var(--muted);font-weight:600;margin-top:3px;
     display:inline-flex;align-items:center;gap:6px;}
@@ -253,6 +257,7 @@ const audio=new Audio();
 const flat=[];
 let current=-1;
 const godById={};gods.forEach(g=>godById[g.id]=g);
+const hasPhoto=new Set();
 
 npEmblem.innerHTML=`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#e8c56a"/><text x="50" y="70" text-anchor="middle" font-size="54" fill="#fff">ॐ</text></svg>`;
 
@@ -266,6 +271,7 @@ gods.forEach((g,gi)=>{
   const head=document.createElement('div');head.className='cat-head';
   const emb=document.createElement('div');emb.className='emblem';
   const img=new Image();img.alt=g.te;img.src='images/'+g.id+'.jpg';
+  img.onload=()=>{emb.classList.add('photo');hasPhoto.add(g.id);};
   img.onerror=()=>{emb.innerHTML=emblem(g);};
   emb.appendChild(img);
   const nameWrap=document.createElement('div');nameWrap.style.flex='1';
@@ -314,7 +320,8 @@ function playIndex(i){
   nowEl.textContent=song.title;
   const g=godById[song.god];
   npSub.textContent=g?g.te:'భక్తి పాటలు';
-  npEmblem.innerHTML=g?emblem(g):npEmblem.innerHTML;
+  if(g&&hasPhoto.has(g.id)){npEmblem.innerHTML='<img src="images/'+g.id+'.jpg" alt="'+g.te+'">';}
+  else if(g){npEmblem.innerHTML=emblem(g);}
   highlight();
 }
 document.getElementById('prev').onclick=()=>{if(flat.length)playIndex((current-1+flat.length)%flat.length);};
