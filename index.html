@@ -62,6 +62,11 @@
 
   .wrap{max-width:640px;margin:0 auto;padding:10px 14px 196px;}
 
+  .sig{text-align:center;margin:30px 0 6px;color:var(--gold);font-size:16px;
+    font-style:italic;letter-spacing:.6px;opacity:.9;}
+  .sig::before,.sig::after{content:"";display:inline-block;width:30px;
+    border-top:1px solid var(--gold-l);vertical-align:middle;margin:0 12px;opacity:.7;}
+
   /* ---------- category cards ---------- */
   .cat{
     background:var(--card);border:1px solid var(--line);border-radius:16px;
@@ -167,7 +172,10 @@
     <div class="rule"></div>
   </header>
 
-  <div class="wrap"><div id="cats"></div></div>
+  <div class="wrap">
+    <div id="cats"></div>
+    <div class="sig">Vamsi Reddy</div>
+  </div>
 
   <div class="bar">
     <div class="bar-inner">
