@@ -195,6 +195,7 @@
 const gods = [
   { id:"ganesha", te:"గణేశుడు",          color:"#d4af37" },
   { id:"lalitha", te:"లలితా అమ్మవారు",   color:"#d4af37" },
+  { id:"lakshmi", te:"శ్రీ లక్ష్మీ దేవి", color:"#d4af37" },
   { id:"shiva",   te:"శివుడు",           color:"#d4af37" },
   { id:"vishnu",  te:"విష్ణువు",          color:"#d4af37" },
   { id:"venkateswara", te:"శ్రీ వేంకటేశ్వర స్వామి", color:"#d4af37" },
@@ -212,6 +213,8 @@ const gods = [
 const songs = [
   { god:"ganesha", title:"శుక్లాంబరధరం విష్ణుం", file:"ganesha-01.mp3" },
   { god:"lalitha", title:"మణిదీప వర్ణన", file:"manideepa-1.mp3" },
+  { god:"lakshmi", title:"కనకధారా స్తోత్రం", file:"lakshmi-01.mp3" },
+  { god:"lakshmi", title:"శ్రీ సూక్తం", file:"lakshmi-02.mp3" },
   { god:"vishnu", title:"విష్ణు సహస్రనామం", file:"vishnu-01.mp3" },
   { god:"venkateswara", title:"శ్రీ వేంకటేశ్వర సుప్రభాతం", file:"venkateswara-01.mp3" },
   { god:"shiva", title:"కాలభైరవ అష్టకం", file:"shiva-01.mp3" },
@@ -261,6 +264,10 @@ function emblem(g){
     let rays='';for(let a=0;a<360;a+=30){const r=a*Math.PI/180;
       rays+=`<line x1="${(50+18*Math.cos(r)).toFixed(1)}" y1="${(50+18*Math.sin(r)).toFixed(1)}" x2="${(50+30*Math.cos(r)).toFixed(1)}" y2="${(50+30*Math.sin(r)).toFixed(1)}"/>`;}
     s=`<g stroke="${W}" stroke-width="3" stroke-linecap="round">${rays}</g><circle cx="50" cy="50" r="14" fill="${W}"/>`;
+  } else if(g.id==='lakshmi'){
+    let pet='';[-60,-30,0,30,60].forEach(a=>{
+      pet+=`<path d="M50 70 Q43 46 50 30 Q57 46 50 70 Z" transform="rotate(${a} 50 70)"/>`;});
+    s=`<g fill="${W}">${pet}</g><circle cx="50" cy="70" r="3.5" fill="#ffcf4d"/>`;
   }
   return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">${bg}${s}</svg>`;
 }
