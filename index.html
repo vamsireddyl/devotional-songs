@@ -335,6 +335,7 @@ function playIndex(i){
   npSub.textContent=g?g.te:'భక్తి పాటలు';
   if(g&&hasPhoto.has(g.id)){npEmblem.innerHTML='<img src="images/'+g.id+'.jpg" alt="'+g.te+'">';}
   else if(g){npEmblem.innerHTML=emblem(g);}
+  updateMediaSession(song,g);
   highlight();
 }
 document.getElementById('prev').onclick=()=>{if(flat.length)playIndex((current-1+flat.length)%flat.length);};
@@ -349,6 +350,38 @@ audio.addEventListener('timeupdate',()=>{
     curEl.textContent=fmt(audio.currentTime);durEl.textContent=fmt(audio.duration);}
 });
 seekEl.addEventListener('input',()=>{if(audio.duration)audio.currentTime=(seekEl.value/100)*audio.duration;});
+
+/* ---------- lock-screen / notification controls (Media Session) ---------- */
+function updateMediaSession(song,g){
+  if(!('mediaSession' in navigator))return;
+  const art=(g&&hasPhoto.has(g.id))?'images/'+g.id+'.jpg':'icon-512.png';
+  try{
+    navigator.mediaSession.metadata=new MediaMetadata({
+      title:song.title,
+      artist:g?g.te:'భక్తి పాటలు',
+      album:'భక్తి పాటలు',
+      artwork:[
+        {src:art,sizes:'512x512',type:art.endsWith('.png')?'image/png':'image/jpeg'},
+        {src:'icon-512.png',sizes:'512x512',type:'image/png'}
+      ]
+    });
+  }catch(e){}
+}
+if('mediaSession' in navigator){
+  const ms=navigator.mediaSession;
+  ms.setActionHandler('play',()=>audio.play().catch(()=>{}));
+  ms.setActionHandler('pause',()=>audio.pause());
+  ms.setActionHandler('previoustrack',()=>{if(flat.length)playIndex((current-1+flat.length)%flat.length);});
+  ms.setActionHandler('nexttrack',()=>{if(flat.length)playIndex((current+1)%flat.length);});
+  try{ms.setActionHandler('seekto',d=>{if(d.seekTime!=null)audio.currentTime=d.seekTime;});}catch(e){}
+  audio.addEventListener('play',()=>{ms.playbackState='playing';});
+  audio.addEventListener('pause',()=>{ms.playbackState='paused';});
+  audio.addEventListener('timeupdate',()=>{
+    if(audio.duration&&isFinite(audio.duration)){
+      try{ms.setPositionState({duration:audio.duration,playbackRate:audio.playbackRate||1,position:audio.currentTime});}catch(e){}
+    }
+  });
+}
 </script>
 </body>
 </html>
