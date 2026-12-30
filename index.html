@@ -199,7 +199,8 @@ const gods = [
   { id:"vishnu",  te:"విష్ణువు",          color:"#d4af37" },
   { id:"venkateswara", te:"శ్రీ వేంకటేశ్వర స్వామి", color:"#d4af37" },
   { id:"rama", te:"శ్రీ రాముడు", color:"#d4af37" },
-  { id:"hanuman", te:"హనుమంతుడు",        color:"#d4af37" }
+  { id:"hanuman", te:"హనుమంతుడు",        color:"#d4af37" },
+  { id:"surya", te:"సూర్య భగవానుడు", color:"#d4af37" }
 ];
 
 /* =========================================================
@@ -216,6 +217,7 @@ const songs = [
   { god:"shiva", title:"కాలభైరవ అష్టకం", file:"shiva-01.mp3" },
   { god:"rama", title:"శ్రీ రామ రక్షా స్తోత్రం", file:"rama-01.mp3" },
   { god:"hanuman", title:"హనుమాన్ చాలీసా", file:"hanuman-01.mp3" },
+  { god:"surya", title:"ఆదిత్య హృదయ స్తోత్రం", file:"surya-01.mp3" },
   // (add more songs above this line)
 ];
 
@@ -253,6 +255,10 @@ function emblem(g){
     s=`<g fill="none" stroke="${W}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
          <path d="M40 22 Q66 50 40 78"/><line x1="40" y1="22" x2="40" y2="78"/>
          <line x1="30" y1="50" x2="70" y2="50"/><path d="M64 45 L72 50 L64 55"/></g>`;
+  } else if(g.id==='surya'){
+    let rays='';for(let a=0;a<360;a+=30){const r=a*Math.PI/180;
+      rays+=`<line x1="${(50+18*Math.cos(r)).toFixed(1)}" y1="${(50+18*Math.sin(r)).toFixed(1)}" x2="${(50+30*Math.cos(r)).toFixed(1)}" y2="${(50+30*Math.sin(r)).toFixed(1)}"/>`;}
+    s=`<g stroke="${W}" stroke-width="3" stroke-linecap="round">${rays}</g><circle cx="50" cy="50" r="14" fill="${W}"/>`;
   }
   return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">${bg}${s}</svg>`;
 }
