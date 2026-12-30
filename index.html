@@ -60,7 +60,7 @@
   .rule::before{content:"❉";position:absolute;top:-12px;left:50%;transform:translateX(-50%);
     color:var(--gold-l);background:#5a111d;padding:0 10px;font-size:13px;}
 
-  .wrap{max-width:640px;margin:0 auto;padding:10px 14px 196px;}
+  .wrap{max-width:640px;margin:0 auto;padding:10px 14px calc(250px + env(safe-area-inset-bottom));}
 
   .sig{text-align:center;margin:34px 0 8px;}
   .sig span{display:inline-block;font-style:italic;font-size:15px;letter-spacing:.4px;
