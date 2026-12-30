@@ -62,10 +62,11 @@
 
   .wrap{max-width:640px;margin:0 auto;padding:10px 14px 196px;}
 
-  .sig{text-align:center;margin:30px 0 6px;color:var(--gold);font-size:16px;
-    font-style:italic;letter-spacing:.6px;opacity:.9;}
-  .sig::before,.sig::after{content:"";display:inline-block;width:30px;
-    border-top:1px solid var(--gold-l);vertical-align:middle;margin:0 12px;opacity:.7;}
+  .sig{text-align:center;margin:34px 0 8px;}
+  .sig span{display:inline-block;font-style:italic;font-size:15px;letter-spacing:.4px;
+    color:#f6e3a0;padding:10px 22px;border-radius:999px;
+    background:linear-gradient(145deg,#7d1c2d,#5a0f1c);
+    border:1px solid var(--gold-l);box-shadow:0 5px 14px rgba(90,20,30,.22);}
 
   /* ---------- category cards ---------- */
   .cat{
@@ -174,7 +175,7 @@
 
   <div class="wrap">
     <div id="cats"></div>
-    <div class="sig">Made with 🙏 by Vamsi Reddy</div>
+    <div class="sig"><span>Made with 🙏 by Vamsi Reddy</span></div>
   </div>
 
   <div class="bar">
