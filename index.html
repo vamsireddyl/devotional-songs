@@ -2,197 +2,304 @@
 <html lang="te">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>భక్తి పాటలు</title>
 <link rel="manifest" href="manifest.json" />
-<meta name="theme-color" content="#6e1423" />
+<meta name="theme-color" content="#120b08" />
+<link rel="icon" href="icon-192.png" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="భక్తి పాటలు" />
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/tiro-telugu/400.css" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-telugu/400.css" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-telugu/600.css" />
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-telugu/700.css" />
 <style>
   :root{
-    --bg:#fbf6ec;
-    --maroon:#6e1423;
-    --maroon-d:#520f1b;
-    --gold:#b8860b;
-    --gold-l:#d4af37;
-    --gold-soft:#eadaa6;
-    --ink:#3a1d14;
-    --muted:#9a7c63;
-    --line:#ece0c8;
-    --card:#fffdf8;
+    --stone:#120b08;      /* page: oiled temple stone */
+    --stone-2:#1e130d;    /* raised surfaces */
+    --sandal:#f4e8d3;     /* text */
+    --sandal-2:#c9b393;   /* secondary text */
+    --gold:#c9a45c;       /* arch outline, Om, playing song */
+    --lamp:233,162,59;    /* lamp glow (rgb) */
+    --kumkum:#a3202a;     /* play button only */
+    --hair:rgba(201,164,92,.2);
+    --player:0px;         /* height of the player, set in script */
+    --display:"Tiro Telugu","Noto Serif Telugu",serif;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html{background:var(--stone);color-scheme:dark;-webkit-text-size-adjust:100%;}
   body{
-    margin:0;color:var(--ink);background:var(--bg);
-    font-family:"Noto Serif Telugu","Noto Sans Telugu",Georgia,"Times New Roman",serif;
+    margin:0;min-height:100vh;color:var(--sandal);
+    font-family:"Noto Serif Telugu","Noto Sans Telugu",Georgia,serif;font-size:18px;line-height:1.5;
     -webkit-font-smoothing:antialiased;
   }
+  h1,h2,p{margin:0;font-weight:400;}
+  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;}
+  :focus-visible{outline:3px solid var(--sandal);outline-offset:4px;border-radius:6px;}
+  h2:focus{outline:none;}
+  [hidden]{display:none !important;}
+  .defs{position:absolute;width:0;height:0;}
+  svg.i{width:1em;height:1em;fill:currentColor;display:block;}
 
-  /* ---------- header ---------- */
-  header{
-    position:relative;text-align:center;overflow:hidden;color:#fff;
-    padding:30px 16px 26px;
-    background:linear-gradient(160deg,#7d1c2d 0%,#601320 55%,#4c0e19 100%);
-    border-bottom:3px solid var(--gold-l);
+  /* ---------- the lamp: the only light in the room ---------- */
+  .lamp{
+    position:absolute;left:50%;top:0;width:min(900px,100%);height:760px;transform:translateX(-50%);
+    pointer-events:none;z-index:-1;opacity:.7;
+    background:radial-gradient(closest-side,rgba(var(--lamp),.34),rgba(var(--lamp),.1) 55%,transparent);
   }
-  .mandala{position:absolute;top:-130px;left:50%;transform:translateX(-50%);
-    width:380px;height:380px;opacity:.08;pointer-events:none;color:#f0d890;}
-  .om-badge{
-    position:relative;width:74px;height:74px;margin:0 auto 12px;border-radius:50%;
-    display:flex;align-items:center;justify-content:center;
-    background:linear-gradient(145deg,#f0d272,#b8860b);color:#5a0f1c;font-size:38px;line-height:1;
-    box-shadow:0 6px 18px rgba(0,0,0,.35),inset 0 2px 6px rgba(255,255,255,.55);
-  }
-  header h1{
-    position:relative;margin:2px 0 4px;font-size:31px;font-weight:700;letter-spacing:.4px;
-    background:linear-gradient(90deg,#d8ac44,#f6e6ad,#d4af37);
-    -webkit-background-clip:text;background-clip:text;color:#f3d58a;
-  }
-  header p{position:relative;margin:0;color:#f0dcc0;font-size:15px;}
-  .rule{position:relative;width:140px;height:0;margin:14px auto 0;border-top:1px solid var(--gold-l);opacity:.85;}
-  .rule::before{content:"❉";position:absolute;top:-12px;left:50%;transform:translateX(-50%);
-    color:var(--gold-l);background:#5a111d;padding:0 10px;font-size:13px;}
+  .is-playing .lamp{animation:breathe 7s ease-in-out infinite;}
+  @keyframes breathe{0%,100%{opacity:.6;}50%{opacity:1;}}
+  @keyframes light{from{opacity:0;}to{opacity:1;}}
 
-  .wrap{max-width:640px;margin:0 auto;padding:10px 14px calc(250px + env(safe-area-inset-bottom));}
+  main{position:relative;z-index:0;overflow:hidden;min-height:100vh;
+    padding-bottom:calc(var(--player) + 40px + env(safe-area-inset-bottom));}
 
-  .sig{text-align:center;margin:34px 0 8px;}
-  .sig span{display:inline-block;font-style:italic;font-size:15px;letter-spacing:.4px;
-    color:#f6e3a0;padding:10px 22px;border-radius:999px;
-    background:linear-gradient(145deg,#7d1c2d,#5a0f1c);
-    border:1px solid var(--gold-l);box-shadow:0 5px 14px rgba(90,20,30,.22);}
+  /* ---------- home ---------- */
+  #home{animation:light 1.4s ease-out;}
+  .inner{max-width:560px;margin:0 auto;padding:0 20px;}
+  .title{text-align:center;padding:calc(46px + env(safe-area-inset-top)) 0 26px;}
+  .title{position:relative;}
+  .toranam{position:absolute;left:0;right:0;top:env(safe-area-inset-top);height:42px;pointer-events:none;
+    background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2242%22 viewBox=%220 0 100 42%22%3E%3Cpath d=%22M0 3Q50 19 100 3%22 fill=%22none%22 stroke=%22%237a5a2a%22 stroke-width=%221.4%22/%3E%3Cg transform=%22translate%2816 7%29 rotate%287%29%22%3E%3Cpath d=%22M0 0C6 7 5 17 0 25C-5 17 -6 7 0 0Z%22 fill=%22%232f4a24%22/%3E%3Cpath d=%22M0 2V22%22 stroke=%22%2377854a%22 stroke-width=%22.7%22/%3E%3C/g%3E%3Cg transform=%22translate%2833 10%29 rotate%283%29%22%3E%3Cpath d=%22M0 0C6 7 5 17 0 25C-5 17 -6 7 0 0Z%22 fill=%22%233b5a2b%22/%3E%3Cpath d=%22M0 2V22%22 stroke=%22%2377854a%22 stroke-width=%22.7%22/%3E%3C/g%3E%3Cg transform=%22translate%2850 11%29 rotate%280%29%22%3E%3Cpath d=%22M0 0C6 7 5 17 0 25C-5 17 -6 7 0 0Z%22 fill=%22%232f4a24%22/%3E%3Cpath d=%22M0 2V22%22 stroke=%22%2377854a%22 stroke-width=%22.7%22/%3E%3C/g%3E%3Cg transform=%22translate%2867 10%29 rotate%28-3%29%22%3E%3Cpath d=%22M0 0C6 7 5 17 0 25C-5 17 -6 7 0 0Z%22 fill=%22%233b5a2b%22/%3E%3Cpath d=%22M0 2V22%22 stroke=%22%2377854a%22 stroke-width=%22.7%22/%3E%3C/g%3E%3Cg transform=%22translate%2884 7%29 rotate%28-7%29%22%3E%3Cpath d=%22M0 0C6 7 5 17 0 25C-5 17 -6 7 0 0Z%22 fill=%22%232f4a24%22/%3E%3Cpath d=%22M0 2V22%22 stroke=%22%2377854a%22 stroke-width=%22.7%22/%3E%3C/g%3E%3Ccircle cx=%220%22 cy=%225%22 r=%225%22 fill=%22%23c9751a%22/%3E%3Ccircle cx=%220%22 cy=%225%22 r=%223.1%22 fill=%22%23e39a2e%22/%3E%3Ccircle cx=%220%22 cy=%225%22 r=%221.2%22 fill=%22%23a85a12%22/%3E%3Ccircle cx=%22100%22 cy=%225%22 r=%225%22 fill=%22%23c9751a%22/%3E%3Ccircle cx=%22100%22 cy=%225%22 r=%223.1%22 fill=%22%23e39a2e%22/%3E%3Ccircle cx=%22100%22 cy=%225%22 r=%221.2%22 fill=%22%23a85a12%22/%3E%3Ccircle cx=%2225%22 cy=%228.5%22 r=%223%22 fill=%22%23c9751a%22/%3E%3Ccircle cx=%2225%22 cy=%228.5%22 r=%221.9%22 fill=%22%23e39a2e%22/%3E%3Ccircle cx=%2225%22 cy=%228.5%22 r=%220.8%22 fill=%22%23a85a12%22/%3E%3Ccircle cx=%2241.5%22 cy=%2210.5%22 r=%223%22 fill=%22%23c9751a%22/%3E%3Ccircle cx=%2241.5%22 cy=%2210.5%22 r=%221.9%22 fill=%22%23e39a2e%22/%3E%3Ccircle cx=%2241.5%22 cy=%2210.5%22 r=%220.8%22 fill=%22%23a85a12%22/%3E%3Ccircle cx=%2258.5%22 cy=%2210.5%22 r=%223%22 fill=%22%23c9751a%22/%3E%3Ccircle cx=%2258.5%22 cy=%2210.5%22 r=%221.9%22 fill=%22%23e39a2e%22/%3E%3Ccircle cx=%2258.5%22 cy=%2210.5%22 r=%220.8%22 fill=%22%23a85a12%22/%3E%3Ccircle cx=%2275%22 cy=%228.5%22 r=%223%22 fill=%22%23c9751a%22/%3E%3Ccircle cx=%2275%22 cy=%228.5%22 r=%221.9%22 fill=%22%23e39a2e%22/%3E%3Ccircle cx=%2275%22 cy=%228.5%22 r=%220.8%22 fill=%22%23a85a12%22/%3E%3C/svg%3E") 50% 0 repeat-x;}
+  /* temple bells: they ring once, then settle, each time the home page appears */
+  .bells{position:absolute;top:0;width:100px;height:136px;}
+  .bells.l{left:0;} .bells.r{right:0;}
+  .bell{position:absolute;top:0;width:var(--w);transform-origin:50% 0;pointer-events:none;
+    animation:ring 6s ease-out .5s 1 both;}
+  .bell svg{display:block;width:100%;overflow:visible;}
+  .bell .clapper{transform-origin:24px 20px;animation:ring 6s ease-out .62s 1 both;}
+  .b1{--w:46px;left:0;} .b4{--w:46px;right:0;animation-delay:.7s;}
+  .b2{--w:30px;left:62px;animation-delay:.9s;} .b3{--w:30px;right:62px;animation-delay:.6s;}
+  @media (min-width:600px){
+    .bells{width:166px;height:160px;}
+    .b1{--w:58px;left:36px;} .b4{--w:58px;right:36px;}
+    .b2{--w:36px;left:122px;} .b3{--w:36px;right:122px;}
+  }
+  @keyframes ring{
+    0%,100%{transform:rotate(0);} 8%{transform:rotate(9deg);} 20%{transform:rotate(-7deg);}
+    33%{transform:rotate(5deg);} 47%{transform:rotate(-3.2deg);} 62%{transform:rotate(1.8deg);} 78%{transform:rotate(-.8deg);}
+  }
+  .om{font-family:var(--display);font-size:46px;line-height:1.25;color:var(--gold);}
+  .title h1{font-family:var(--display);font-size:38px;line-height:1.4;}
+  .title p{color:var(--sandal-2);font-size:17px;margin-top:4px;}
 
-  /* ---------- category cards ---------- */
-  .cat{
-    background:var(--card);border:1px solid var(--line);border-radius:16px;
-    margin-top:16px;overflow:hidden;
-    box-shadow:0 4px 16px rgba(90,20,30,.07),inset 0 0 0 1px rgba(184,134,11,.08);
-    opacity:0;transform:translateY(12px);animation:rise .5s ease forwards;
-  }
-  @keyframes rise{to{opacity:1;transform:none;}}
-  .cat-head{display:flex;align-items:center;gap:18px;padding:16px 18px;cursor:pointer;user-select:none;}
-  .emblem{
-    width:72px;height:72px;flex:0 0 72px;border-radius:50%;overflow:hidden;background:var(--gold-soft);
-    box-shadow:0 0 0 2px #fff,0 0 0 4px var(--c,var(--gold-l)),0 5px 12px rgba(0,0,0,.14);
-    display:flex;align-items:center;justify-content:center;
-  }
-  .emblem svg,.emblem img{width:100%;height:100%;display:block;object-fit:cover;}
-  .emblem.photo{
-    width:94px;height:122px;flex:0 0 94px;border-radius:12px;
-    box-shadow:0 0 0 1px #fff,0 0 0 3px var(--gold-l),0 8px 20px rgba(0,0,0,.22);
-  }
-  .emblem img,.np-emblem img{object-position:center 18%;}
-  .cat-name{flex:1;font-size:24px;font-weight:700;line-height:1.3;color:var(--maroon);}
-  .cat-sub{font-size:13px;color:var(--muted);font-weight:600;margin-top:4px;
-    display:inline-flex;align-items:center;gap:7px;}
-  .dot{width:6px;height:6px;border-radius:50%;background:var(--gold-l);display:inline-block;}
-  .chev{width:30px;height:30px;border-radius:50%;background:#f7eccf;color:var(--maroon);
-    display:flex;align-items:center;justify-content:center;font-size:15px;transition:transform .25s;}
-  .cat.open .chev{transform:rotate(180deg);}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:34px 20px;}
+  .niche{display:block;width:100%;text-align:center;align-self:start;}
+  .niche:first-child{grid-column:1/-1;width:min(74%,320px);justify-self:center;}
+  .arch{position:relative;display:block;aspect-ratio:4/5;}
+  .arch .pic{position:absolute;inset:6px;clip-path:url(#arch);background:var(--stone-2);overflow:hidden;}
+  .pic img{width:100%;height:100%;display:block;object-fit:cover;
+    object-position:var(--pos,50% 20%);transform:scale(var(--zoom,1));transform-origin:var(--pos,50% 20%);}
+  .pic svg{width:100%;height:100%;display:block;}
+  .arch .line{position:absolute;inset:0;width:100%;height:100%;overflow:visible;
+    fill:none;stroke:var(--gold);stroke-width:1.25;opacity:.65;transition:opacity .4s;}
+  .niche:hover .line,.niche:active .line{opacity:1;}
+  /* lamp light behind an arch: today's deity, and stronger for the one playing.
+     Always amber, since the darker deity colours vanish against the stone */
+  .arch::before{content:"";position:absolute;inset:-17% -20%;opacity:0;transition:opacity .8s;pointer-events:none;
+    background:radial-gradient(closest-side,rgba(255,184,82,.95) 45%,rgba(240,150,50,.42) 72%,transparent);}
+  .niche.today .arch::before{opacity:.6;}
+  .niche.lit .arch::before{opacity:.95;}
+  .niche.today .line{opacity:1;stroke:#f3cf85;stroke-width:2;filter:drop-shadow(0 0 5px rgba(255,184,82,.9));}
+  .today-tag{color:#f3cf85;font-weight:600;}
+  .niche.lit .line{opacity:1;stroke:#ffe0a0;stroke-width:3.5;filter:drop-shadow(0 0 9px rgba(255,184,82,1));}
+  .name{display:block;font-family:var(--display);font-size:22px;line-height:1.4;margin-top:12px;}
+  .niche:first-child .name{font-size:28px;}
+  .count{display:block;font-size:16px;color:var(--sandal-2);}
+  .niche.lit .count{color:var(--gold);}
+  .sig{text-align:center;color:var(--sandal-2);font-size:16px;margin-top:56px;}
 
-  .songs{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease;}
-  .cat.open .songs{grid-template-rows:1fr;}
-  .songs-inner{overflow:hidden;}
+  /* ---------- darshan ---------- */
+  #darshan{animation:light .6s ease-out;}
+  #darshan .lamp{top:calc(50svh - 360px);}
+  .hero{
+    position:relative;max-width:560px;margin:0 auto;height:min(125vw,40svh);min-height:240px;
+    -webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent);
+  }
+  .hero .pic{width:100%;height:100%;overflow:hidden;}
+  @media (min-width:600px){
+    .hero{height:48svh;-webkit-mask-image:radial-gradient(ellipse 50% 62% at 50% 38%,#000 62%,transparent);
+      mask-image:radial-gradient(ellipse 50% 62% at 50% 38%,#000 62%,transparent);}
+  }
+  /* lamps: unlit, then lit by this deity's song; a pause lowers the flame but never puts it out */
+  .altar{position:relative;max-width:560px;margin:0 auto;}
+  .diya{position:absolute;bottom:-4px;width:50px;overflow:visible;pointer-events:none;}
+  .diya.l{left:16px;} .diya.r{right:16px;}
+  .flame{transform-origin:30px 36px;transform:scale(0);transition:transform 1.4s ease-out;}
+  .halo{opacity:0;transition:opacity 1.8s ease-out;}
+  .own-song .flame{transform:scale(.5);} .own-song .halo{opacity:.35;}
+  .own-song.is-playing .flame{transform:scale(1);} .own-song.is-playing .halo{opacity:1;}
+  .own-song.is-playing .flame path{transform-origin:30px 36px;animation:flicker 2.6s ease-in-out infinite;}
+  .diya.r .flame path{animation-delay:-1.1s !important;}
+  @keyframes flicker{0%,100%{transform:none;}30%{transform:scale(.95,1.06) skewX(1.5deg);}65%{transform:scale(1.03,.94) skewX(-2deg);}}
+
+  /* flowers offered once when a song begins */
+  .petals{position:fixed;inset:0;z-index:3;overflow:hidden;pointer-events:none;}
+  .petals i{position:absolute;top:-24px;left:var(--x);width:var(--s);height:calc(var(--s)*1.35);
+    border-radius:80% 12% 80% 12%;background:linear-gradient(135deg,#f6b13c,#d9701a);
+    animation:fall var(--t) cubic-bezier(.3,.1,.7,1) var(--d) both;}
+  .petals i.j{background:linear-gradient(135deg,#fffaf0,#dccfb4);}
+  @keyframes fall{0%{transform:none;opacity:0;}8%{opacity:.95;}75%{opacity:.9;}
+    100%{transform:translate(var(--dx),92vh) rotate(var(--rot));opacity:0;}}
+
+  .back{
+    display:flex;align-items:center;gap:6px;width:max-content;min-height:56px;padding:0 20px 0 12px;
+    margin:calc(4px + env(safe-area-inset-top)) 0 4px max(4px,calc(50% - 280px));font-size:18px;
+  }
+  .back svg{font-size:26px;}
+  #dName{font-family:var(--display);font-size:34px;line-height:1.4;text-align:center;margin:4px 0 0;}
+  .mantra{text-align:center;font-size:20px;color:var(--sandal-2);margin-bottom:14px;}
   .song{
-    display:flex;align-items:center;gap:14px;padding:15px 18px;cursor:pointer;
-    border-top:1px solid var(--line);transition:background .15s;
+    display:flex;align-items:center;gap:16px;width:100%;min-height:72px;padding:12px 4px;text-align:left;
+    border-top:1px solid var(--hair);font-size:21px;line-height:1.45;
   }
-  .song:active{background:#faf1dd;}
-  .song.playing{background:linear-gradient(90deg,#f8efd8,#fffdf8);box-shadow:inset 3px 0 0 var(--gold-l);}
-  .s-ico{
-    width:42px;height:42px;flex:0 0 42px;border-radius:50%;color:#fff;font-size:16px;
-    background:linear-gradient(145deg,#8a1c2c,#6e1423);
-    display:flex;align-items:center;justify-content:center;
-    box-shadow:0 3px 8px rgba(90,20,30,.3),inset 0 0 0 1px rgba(212,175,55,.35);
-  }
-  .s-title{font-size:18px;font-weight:600;flex:1;line-height:1.35;color:var(--ink);}
-  .empty{color:var(--muted);font-size:15px;padding:16px 18px;border-top:1px solid var(--line);font-style:italic;}
+  .song:last-child{border-bottom:1px solid var(--hair);}
+  .s-ico{flex:0 0 28px;display:flex;justify-content:center;font-size:24px;color:var(--sandal-2);}
+  .song.playing,.song.playing .s-ico{color:var(--gold);}
+  .empty{text-align:center;color:var(--sandal-2);padding:20px 0;}
+  .eq{display:flex;align-items:flex-end;gap:3px;height:20px;}
+  .eq span{width:3px;height:18px;background:currentColor;transform-origin:bottom;animation:eq 1.4s ease-in-out infinite;}
+  .eq span:nth-child(2){animation-delay:.3s;}
+  .eq span:nth-child(3){animation-delay:.6s;}
+  .eq span:nth-child(4){animation-delay:.15s;}
+  @keyframes eq{0%,100%{transform:scaleY(.3);}50%{transform:scaleY(1);}}
 
-  .eq{display:flex;align-items:flex-end;gap:3px;height:18px;}
-  .eq span{width:3px;background:var(--gold-l);border-radius:2px;animation:eq .9s ease-in-out infinite;}
-  .eq span:nth-child(2){animation-delay:.2s;}
-  .eq span:nth-child(3){animation-delay:.4s;}
-  .eq span:nth-child(4){animation-delay:.1s;}
-  @keyframes eq{0%,100%{height:5px;}50%{height:17px;}}
-
-  /* ---------- now-playing bar ---------- */
+  /* ---------- player ---------- */
   .bar{
-    position:fixed;left:0;right:0;bottom:0;
-    background:rgba(255,253,248,.95);backdrop-filter:blur(10px);
-    border-top:2px solid var(--gold-l);box-shadow:0 -10px 30px rgba(90,20,30,.12);
-    padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+    position:fixed;z-index:5;left:0;right:0;bottom:0;background:var(--stone-2);
+    border-top:1px solid var(--hair);padding-bottom:env(safe-area-inset-bottom);
   }
-  .bar-inner{max-width:640px;margin:0 auto;}
-  .np{display:flex;align-items:center;gap:14px;margin-bottom:10px;}
-  .np-emblem{
-    width:56px;height:56px;flex:0 0 56px;border-radius:50%;overflow:hidden;background:var(--gold-soft);
-    box-shadow:0 0 0 2px #fff,0 0 0 3px var(--gold-l);
+  .thin{position:absolute;left:0;top:-2px;height:3px;width:100%;background:var(--gold);
+    transform:scaleX(var(--p,0));transform-origin:left;}
+  .bar-inner{max-width:560px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;}
+  .np{flex:1;min-width:0;min-height:56px;display:flex;align-items:center;gap:12px;text-align:left;}
+  .np-emblem{flex:0 0 52px;width:52px;height:52px;border-radius:50%;overflow:hidden;background:var(--stone);}
+  .np-text{min-width:0;}
+  .now{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+    font-size:17px;font-weight:600;line-height:1.45;}
+  .np-sub{display:none;color:var(--sandal-2);font-size:16px;line-height:1.4;}
+  .controls{display:flex;align-items:center;gap:6px;}
+  .controls button{width:56px;height:56px;display:flex;align-items:center;justify-content:center;font-size:30px;border-radius:50%;}
+  .controls .big{width:64px;height:64px;font-size:32px;background:var(--kumkum);color:#fff;}
+  .controls button:active{transform:scale(.95);}
+  .seekrow{display:none;align-items:center;gap:12px;color:var(--sandal-2);font-size:16px;font-variant-numeric:tabular-nums;}
+  .seek{
+    -webkit-appearance:none;appearance:none;flex:1;min-width:0;height:56px;margin:0;background:transparent;cursor:pointer;
   }
-  .np-emblem svg,.np-emblem img{width:100%;height:100%;display:block;object-fit:cover;}
-  .np-emblem.spin{animation:spin 10s linear infinite;}
-  @keyframes spin{to{transform:rotate(360deg);}}
-  .np-text{flex:1;min-width:0;}
-  .now{font-size:17px;font-weight:700;color:var(--maroon);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .np-sub{font-size:13px;color:var(--muted);font-weight:600;margin-top:1px;}
-  .seek{width:100%;height:26px;accent-color:var(--maroon);cursor:pointer;}
-  .times{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:-4px;}
-  .controls{display:flex;align-items:center;justify-content:center;gap:32px;margin-top:6px;}
-  .controls button{border:none;background:none;cursor:pointer;color:var(--maroon);font-size:26px;padding:4px;}
-  .controls .big{
-    width:66px;height:66px;border-radius:50%;color:#fff;font-size:27px;
-    background:linear-gradient(145deg,#8a1c2c,#6e1423);
-    box-shadow:0 6px 16px rgba(90,20,30,.4),inset 0 0 0 2px rgba(212,175,55,.5);
-    display:flex;align-items:center;justify-content:center;
-  }
-  .controls .big:active{transform:scale(.96);}
+  .seek::-webkit-slider-runnable-track{height:4px;border-radius:2px;
+    background:linear-gradient(90deg,var(--gold) calc(var(--p,0)*100%),rgba(201,164,92,.3) 0);}
+  .seek::-moz-range-track{height:4px;border-radius:2px;background:rgba(201,164,92,.3);}
+  .seek::-moz-range-progress{height:4px;border-radius:2px;background:var(--gold);}
+  .seek::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-10px;border-radius:50%;background:var(--sandal);}
+  .seek::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:var(--sandal);}
+
+  .in-darshan .thin{display:none;}
+  .in-darshan .bar-inner{display:block;padding:10px 20px 12px;}
+  .in-darshan .np{width:100%;}
+  .own-song .np{display:none;}   /* the lit song row already names it */
+  .in-darshan .now{-webkit-line-clamp:1;font-size:18px;}
+  .in-darshan .np-sub{display:block;}
+  .in-darshan .seekrow{display:flex;margin:-4px 0 -8px;}
+  .in-darshan .controls{justify-content:center;gap:28px;}
+  .in-darshan .controls .big{width:76px;height:76px;font-size:38px;}
+  /* small phones: the home player gives the previous button's room to the song title */
+  @media (max-width:479px){body:not(.in-darshan) #prev{display:none;}}
 
   @media (prefers-reduced-motion:reduce){
-    .cat{animation:none;opacity:1;transform:none;}
-    .np-emblem.spin{animation:none;}
-    .eq span{animation:none;height:12px;}
+    *,*::before,*::after{animation:none !important;transition:none !important;}
   }
 </style>
 </head>
 <body>
-  <header>
-    <svg class="mandala" viewBox="0 0 200 200" aria-hidden="true">
-      <g fill="none" stroke="currentColor" stroke-width="1.2">
-        <circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="74"/><circle cx="100" cy="100" r="54"/>
-        <g id="pet"></g>
-      </g>
-    </svg>
-    <div class="om-badge">ॐ</div>
-    <h1>భక్తి పాటలు</h1>
-    <p>దేవుని ఎంచుకోండి &middot; పాటను నొక్కి వినండి</p>
-    <div class="rule"></div>
-  </header>
+  <svg class="defs" aria-hidden="true">
+    <clipPath id="arch" clipPathUnits="objectBoundingBox">
+      <path id="archPath" d="M0 1V.36C0 .2 .15 .15 .3 .105C.4 .075 .47 .045 .5 0C.53 .045 .6 .075 .7 .105C.85 .15 1 .2 1 .36V1Z"/>
+    </clipPath>
+    <linearGradient id="brass">
+      <stop offset="0" stop-color="#6b4517"/><stop offset=".3" stop-color="#e3bd6c"/>
+      <stop offset=".42" stop-color="#f8e3a6"/><stop offset=".62" stop-color="#b98436"/><stop offset="1" stop-color="#4f3110"/>
+    </linearGradient>
+    <radialGradient id="halo"><stop offset="0" stop-color="#f3a63a" stop-opacity=".55"/><stop offset="1" stop-color="#f3a63a" stop-opacity="0"/></radialGradient>
+    <symbol id="bell" viewBox="0 0 48 62" overflow="visible">
+      <g class="clapper"><path d="M24 40V54" stroke="#8a5f24" stroke-width="2.5"/><circle cx="24" cy="56" r="4.5" fill="url(#brass)"/></g>
+      <circle cx="24" cy="5" r="3.8" fill="none" stroke="#c9a45c" stroke-width="2.2"/>
+      <path fill="url(#brass)" d="M20 9H28V12C35 14 37.500 20 38 29C38.400 37 40.500 42 46 47V50H2V47C7.500 42 9.600 37 10 29C10.500 20 13 14 20 12Z"/>
+      <path fill="none" stroke="#5a3a12" stroke-opacity=".75" stroke-width="1.1" d="M12 23.500H36M10.200 27H37.800M7 43H41M2.500 47.200H45.500"/>
+    </symbol>
+  </svg>
 
-  <div class="wrap">
-    <div id="cats"></div>
-    <div class="sig"><span>Made with 🙏 by Vamsi Reddy</span></div>
-  </div>
+  <main id="home">
+    <div class="lamp"></div>
+    <div class="toranam"></div>
+    <div class="inner">
+      <header class="title">
+        <button class="bells l" aria-label="గంట మోగించండి">
+          <span class="bell b1"><svg viewBox="0 0 48 134" aria-hidden="true"><path d="M24 1V72" stroke="#c9a45c" stroke-width="3" stroke-linecap="round" stroke-dasharray=".1 4.6"/><use href="#bell" y="72" width="48" height="62"/></svg></span>
+          <span class="bell b2"><svg viewBox="0 0 48 126" aria-hidden="true"><path d="M24 1V64" stroke="#c9a45c" stroke-width="3" stroke-linecap="round" stroke-dasharray=".1 4.6"/><use href="#bell" y="64" width="48" height="62"/></svg></span>
+        </button>
+        <button class="bells r" aria-label="గంట మోగించండి">
+          <span class="bell b3"><svg viewBox="0 0 48 126" aria-hidden="true"><path d="M24 1V64" stroke="#c9a45c" stroke-width="3" stroke-linecap="round" stroke-dasharray=".1 4.6"/><use href="#bell" y="64" width="48" height="62"/></svg></span>
+          <span class="bell b4"><svg viewBox="0 0 48 134" aria-hidden="true"><path d="M24 1V72" stroke="#c9a45c" stroke-width="3" stroke-linecap="round" stroke-dasharray=".1 4.6"/><use href="#bell" y="72" width="48" height="62"/></svg></span>
+        </button>
+        <div class="om" aria-hidden="true">ఓం</div>
+        <h1>భక్తి పాటలు</h1>
+        <p>దేవుని ఎంచుకోండి &middot; పాటను నొక్కి వినండి</p>
+      </header>
+      <div class="grid" id="cats"></div>
+      <div class="sig">Made with 🙏 by Vamsi Reddy</div>
+    </div>
+  </main>
 
-  <div class="bar">
+  <main id="darshan" hidden>
+    <div class="lamp"></div>
+    <button class="back" id="back"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg>వెనుకకు</button>
+    <div class="altar">
+      <div class="hero"><div class="pic" id="dPic"></div></div>
+      <svg class="diya l" viewBox="0 0 60 80" aria-hidden="true">
+        <circle class="halo" cx="30" cy="24" r="46" fill="url(#halo)"/>
+        <g class="flame"><path fill="#f08a24" d="M30 2C38 14 41 23 37 31C34 37 26 37 23 31C19 23 22 14 30 2Z"/><path fill="#ffe9a8" d="M30 15C34 22 35 27 33 31C31.500 34 28.500 34 27 31C25 27 26 22 30 15Z"/></g>
+        <path stroke="#e8dcc4" stroke-width="2.4" stroke-linecap="round" d="M30 34V41"/>
+        <path fill="url(#brass)" d="M4 38Q30 47 56 38C54 51 45 57 34 58C33 63 35 67 45 71V76H15V71C25 67 27 63 26 58C15 57 6 51 4 38Z"/>
+        <path fill="none" stroke="#5a3a12" stroke-opacity=".7" stroke-width="1.1" d="M8 46Q30 54 52 46M16 72H44"/>
+      </svg>
+      <svg class="diya r" viewBox="0 0 60 80" aria-hidden="true">
+        <circle class="halo" cx="30" cy="24" r="46" fill="url(#halo)"/>
+        <g class="flame"><path fill="#f08a24" d="M30 2C38 14 41 23 37 31C34 37 26 37 23 31C19 23 22 14 30 2Z"/><path fill="#ffe9a8" d="M30 15C34 22 35 27 33 31C31.500 34 28.500 34 27 31C25 27 26 22 30 15Z"/></g>
+        <path stroke="#e8dcc4" stroke-width="2.4" stroke-linecap="round" d="M30 34V41"/>
+        <path fill="url(#brass)" d="M4 38Q30 47 56 38C54 51 45 57 34 58C33 63 35 67 45 71V76H15V71C25 67 27 63 26 58C15 57 6 51 4 38Z"/>
+        <path fill="none" stroke="#5a3a12" stroke-opacity=".7" stroke-width="1.1" d="M8 46Q30 54 52 46M16 72H44"/>
+      </svg>
+    </div>
+    <div class="petals" id="petals" aria-hidden="true"></div>
+    <div class="inner">
+      <h2 id="dName" tabindex="-1"></h2>
+      <p class="mantra" id="dMantra"></p>
+      <div id="dSongs"></div>
+    </div>
+  </main>
+
+  <div class="bar" id="bar" hidden>
+    <div class="thin"></div>
     <div class="bar-inner">
-      <div class="np">
-        <div class="np-emblem" id="npEmblem"></div>
-        <div class="np-text">
-          <div class="now" id="now">పాట ఎంచుకోండి</div>
-          <div class="np-sub" id="npSub">భక్తి పాటలు</div>
-        </div>
+      <button class="np" id="np">
+        <span class="np-emblem pic" id="npEmblem"></span>
+        <span class="np-text">
+          <span class="now" id="now"></span>
+          <span class="np-sub" id="npSub"></span>
+        </span>
+      </button>
+      <div class="seekrow">
+        <span id="cur">0:00</span>
+        <input type="range" class="seek" id="seek" value="0" min="0" max="100" step="0.1" aria-label="పాట స్థానం" />
+        <span id="dur">0:00</span>
       </div>
-      <input type="range" class="seek" id="seek" value="0" min="0" max="100" step="0.1" />
-      <div class="times"><span id="cur">0:00</span><span id="dur">0:00</span></div>
       <div class="controls">
-        <button id="prev" title="Previous">⏮</button>
-        <button class="big" id="playpause" title="Play / Pause">▶</button>
-        <button id="next" title="Next">⏭</button>
+        <button id="prev" aria-label="మునుపటి పాట"></button>
+        <button class="big" id="playpause" aria-label="వినండి"></button>
+        <button id="next" aria-label="తదుపరి పాట"></button>
       </div>
     </div>
   </div>
@@ -200,17 +307,32 @@
 <script>
 /* =========================================================
    DEITY CATEGORIES  (edit the Telugu names here if you like)
+     pos      : the point of the photo to keep in view (across, down)
+     zoom     : how far to zoom into the photo in the home arches
+     heroZoom : the same, for the large darshan photo
+     mantra   : shown under the name
+     light    : colour of the glow around this deity (red,green,blue)
+     day      : their weekday, 0 = Sunday ... 6 = Saturday (leave out for none)
    ========================================================= */
 const gods = [
-  { id:"ganesha", te:"గణేశుడు",          color:"#d4af37" },
-  { id:"lalitha", te:"లలితా అమ్మవారు",   color:"#d4af37" },
-  { id:"lakshmi", te:"శ్రీ లక్ష్మీ దేవి", color:"#d4af37" },
-  { id:"shiva",   te:"శివుడు",           color:"#d4af37" },
-  { id:"vishnu",  te:"విష్ణువు",          color:"#d4af37" },
-  { id:"venkateswara", te:"శ్రీ వేంకటేశ్వర స్వామి", color:"#d4af37" },
-  { id:"rama", te:"శ్రీ రాముడు", color:"#d4af37" },
-  { id:"hanuman", te:"హనుమంతుడు",        color:"#d4af37" },
-  { id:"surya", te:"సూర్య భగవానుడు", color:"#d4af37" }
+  { id:"ganesha", te:"గణేశుడు",          pos:"50% 5%",
+    mantra:"ఓం గం గణపతయే నమః", light:"233,162,59", day:3 },
+  { id:"lalitha", te:"లలితా అమ్మవారు",   pos:"50% 22%", zoom:1.45,
+    mantra:"ఓం శ్రీ మాత్రే నమః", light:"214,66,54" },
+  { id:"lakshmi", te:"శ్రీ లక్ష్మీ దేవి", pos:"51% 20%", zoom:1.25,
+    mantra:"ఓం శ్రీ మహాలక్ష్మ్యై నమః", light:"230,122,152", day:5 },
+  { id:"shiva",   te:"శివుడు",           pos:"25% 28%", zoom:1.2,
+    mantra:"ఓం నమః శివాయ", light:"88,142,220", day:1 },
+  { id:"vishnu",  te:"విష్ణువు",          pos:"38% 48%", zoom:1.45,
+    mantra:"ఓం నమో నారాయణాయ", light:"146,104,224", day:4 },
+  { id:"venkateswara", te:"శ్రీ వేంకటేశ్వర స్వామి", pos:"52% 32%", zoom:1.4,
+    mantra:"ఓం నమో వేంకటేశాయ", light:"218,174,72", day:6 },
+  { id:"rama", te:"శ్రీ రాముడు", pos:"50% 22%", zoom:1.5, heroZoom:1.75,
+    mantra:"శ్రీ రామ జయ రామ జయ జయ రామ", light:"92,164,98" },
+  { id:"hanuman", te:"హనుమంతుడు",        pos:"38% 50%",
+    mantra:"ఓం శ్రీ హనుమతే నమః", light:"242,120,40", day:2 },
+  { id:"surya", te:"సూర్య భగవానుడు", pos:"60% 3%", zoom:1.3,
+    mantra:"ఓం సూర్యాయ నమః", light:"250,192,72", day:0 }
 ];
 
 /* =========================================================
@@ -281,80 +403,185 @@ function emblem(g){
   return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">${bg}${s}</svg>`;
 }
 
-/* decorative header petals */
-(function(){
-  let p='';for(let a=0;a<360;a+=30){p+=`<ellipse cx="100" cy="100" rx="10" ry="40" transform="rotate(${a} 100 100)"/>`;}
-  const el=document.getElementById('pet');if(el)el.innerHTML=p;
-})();
+/* ---------------- icons ---------------- */
+const icon=d=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const PLAY=icon('M8 5v14l11-7z'),PAUSE=icon('M7 5h3.5v14H7zM13.5 5H17v14h-3.5z');
+const PREV=icon('M6 6h2v12H6zM9.5 12 18 18V6z'),NEXT=icon('M16 6h2v12h-2zM6 18l8.5-6L6 6z');
+const EQ='<span class="eq"><span></span><span></span><span></span><span></span></span>';
 
-/* ---------------- render ---------------- */
-const catsEl=document.getElementById('cats');
-const nowEl=document.getElementById('now');
-const npSub=document.getElementById('npSub');
-const npEmblem=document.getElementById('npEmblem');
-const seekEl=document.getElementById('seek');
-const curEl=document.getElementById('cur');
-const durEl=document.getElementById('dur');
-const ppEl=document.getElementById('playpause');
+/* ---------------- elements and state ---------------- */
+const $=id=>document.getElementById(id);
+const homeEl=$('home'),darshanEl=$('darshan'),catsEl=$('cats'),barEl=$('bar');
+const nowEl=$('now'),npSub=$('npSub'),npEmblem=$('npEmblem');
+const seekEl=$('seek'),curEl=$('cur'),durEl=$('dur'),ppEl=$('playpause');
 const audio=new Audio();
-const flat=[];
+const flat=[];                 // every song, in deity order: next / previous follow this
 let current=-1;
-const godById={};gods.forEach(g=>godById[g.id]=g);
+const godById={};
 const hasPhoto=new Set();
+const niches={};
 
-npEmblem.innerHTML=`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#6e1423"/><text x="50" y="70" text-anchor="middle" font-size="54" fill="#d4af37">ॐ</text></svg>`;
+$('prev').innerHTML=PREV;$('next').innerHTML=NEXT;ppEl.innerHTML=PLAY;
 
 function fmt(t){if(!isFinite(t))return"0:00";const m=Math.floor(t/60),s=Math.floor(t%60);return m+":"+(s<10?"0":"")+s;}
 
-gods.forEach((g,gi)=>{
+/* puts a deity's photo (or the emblem, if there is no photo) into a box */
+function showPhoto(box,g,zoom){
+  box.style.setProperty('--pos',g.pos||'50% 20%');
+  box.style.setProperty('--zoom',zoom||1);
+  const img=new Image();img.alt='';
+  img.onload=()=>hasPhoto.add(g.id);
+  img.onerror=()=>{if(img.parentNode===box)box.innerHTML=emblem(g);};
+  img.src='images/'+g.id+'.jpg';
+  box.replaceChildren(img);
+}
+
+/* ---------------- home: one niche per deity ---------------- */
+gods.forEach(g=>{
+  godById[g.id]=g;
   const list=songs.filter(s=>s.god===g.id);
-  const cat=document.createElement('div');cat.className='cat';cat.style.setProperty('--c',g.color);
-  cat.style.animationDelay=(gi*0.06)+'s';
-
-  const head=document.createElement('div');head.className='cat-head';
-  const emb=document.createElement('div');emb.className='emblem';
-  const img=new Image();img.alt=g.te;img.src='images/'+g.id+'.jpg';
-  img.onload=()=>{emb.classList.add('photo');hasPhoto.add(g.id);};
-  img.onerror=()=>{emb.innerHTML=emblem(g);};
-  emb.appendChild(img);
-  const nameWrap=document.createElement('div');nameWrap.style.flex='1';
-  nameWrap.innerHTML='<div class="cat-name">'+g.te+'</div>'+
-    '<div class="cat-sub"><span class="dot"></span>'+(list.length?list.length+' పాటలు':'పాటలు త్వరలో')+'</div>';
-  const chev=document.createElement('div');chev.className='chev';chev.textContent='▾';
-  head.append(emb,nameWrap,chev);
-
-  const songsEl=document.createElement('div');songsEl.className='songs';
-  const inner=document.createElement('div');inner.className='songs-inner';
-  if(list.length===0){
-    const e=document.createElement('div');e.className='empty';e.textContent='ఇక్కడ పాటలు చేర్చబడతాయి';
-    inner.appendChild(e);
-  } else {
-    list.forEach(song=>{
-      const idx=flat.length;flat.push(song);
-      const row=document.createElement('div');row.className='song';row.dataset.i=idx;
-      row.innerHTML='<div class="s-ico">▶</div><div class="s-title"></div>';
-      row.querySelector('.s-title').textContent=song.title;
-      row.addEventListener('click',e=>{e.stopPropagation();playIndex(idx);});
-      inner.appendChild(row);
-    });
-  }
-  songsEl.appendChild(inner);
-  head.addEventListener('click',()=>cat.classList.toggle('open'));
-  cat.append(head,songsEl);
-  catsEl.appendChild(cat);
+  flat.push(...list);
+  const b=document.createElement('button');b.className='niche';
+  b.innerHTML='<span class="arch"><span class="pic"></span>'+
+    '<svg class="line" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="'+
+    $('archPath').getAttribute('d')+'"/></svg></span><span class="name"></span><span class="count"></span>';
+  showPhoto(b.querySelector('.pic'),g,g.zoom);
+  b.querySelector('.name').textContent=g.te;
+  b.querySelector('.count').textContent=list.length===0?'పాటలు త్వరలో':list.length===1?'1 పాట':list.length+' పాటలు';
+  b.onclick=()=>openGod(g.id);
+  niches[g.id]=b;
+  catsEl.appendChild(b);
 });
 
+/* ---------------- deity of the day ---------------- */
+function markToday(){
+  const day=new Date().getDay();
+  gods.forEach(g=>{
+    const n=niches[g.id],on=g.day===day,count=n.querySelector('.count');
+    n.classList.toggle('today',on);
+    const tag=n.querySelector('.today-tag');if(tag)tag.remove();
+    if(on){const t=document.createElement('span');t.className='today-tag';t.textContent='ఈ రోజు · ';count.prepend(t);}
+  });
+}
+markToday();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)markToday();});
+
+/* ---------------- temple bells: ring only when tapped ---------------- */
+let bellCtx=null;
+function bellSound(pitch){
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  bellCtx=bellCtx||new AC();bellCtx.resume();
+  const t=bellCtx.currentTime+.01,out=bellCtx.createGain();
+  out.gain.value=audio.paused?.2:.08;                  // softer under a song
+  out.connect(bellCtx.destination);
+  // [ratio to pitch, loudness, seconds to fade]: the uneven ratios are what make it sound like metal
+  [[.5,.35,3.2],[1,1,2.8],[1.19,.45,2.2],[1.5,.3,1.8],[2,.5,1.5],[2.74,.25,.9],[3.76,.15,.5]].forEach(([k,v,len])=>{
+    const o=bellCtx.createOscillator(),a=bellCtx.createGain();
+    o.frequency.value=pitch*k;
+    a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(v*.4,t+.006);a.gain.exponentialRampToValueAtTime(.0001,t+len);
+    o.connect(a).connect(out);o.start(t);o.stop(t+len);
+  });
+}
+document.querySelectorAll('.bells').forEach((b,n)=>{
+  b.onclick=()=>{
+    bellSound(n?784:698);
+    b.getAnimations({subtree:true}).forEach(a=>{a.currentTime=a.effect.getTiming().delay;a.play();});
+  };
+});
+
+/* ---------------- flowers, offered once as a song begins ---------------- */
+function offerFlowers(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const box=$('petals');box.replaceChildren();
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+  for(let n=0;n<14;n++){
+    const f=document.createElement('i');if(n%3===0)f.className='j';
+    // down the two sides, so the deity's face stays clear
+    const v={x:(n%2?rnd(76,97):rnd(1,20))+'%',s:rnd(9,15)+'px',t:rnd(4,5.5)+'s',d:rnd(0,1.4)+'s',
+      dx:rnd(-24,24)+'px',rot:rnd(-420,420)+'deg'};
+    for(const k in v)f.style.setProperty('--'+k,v[k]);
+    f.onanimationend=()=>f.remove();
+    box.appendChild(f);
+  }
+}
+
+/* ---------------- darshan: one deity and their songs ---------------- */
+let shown=null,homeScroll=0,fromHome=false;
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+
+function openGod(id){
+  if(shown===id)return;
+  if(shown){history.replaceState(null,'','#'+id);route();}   // deity to deity: "back" still leads home
+  else{homeScroll=window.scrollY;fromHome=true;location.hash=id;}
+}
+function route(){
+  const id=location.hash.slice(1);
+  const g=Object.hasOwn(godById,id)?godById[id]:null;
+  const last=shown;
+  if(g?last===id:!last)return;
+  shown=g?id:null;
+  $('petals').replaceChildren();
+  homeEl.hidden=!!g;darshanEl.hidden=!g;
+  document.body.classList.toggle('in-darshan',!!g);
+  if(g){
+    showPhoto($('dPic'),g,g.heroZoom);
+    $('dName').textContent=g.te;
+    $('dMantra').textContent=g.mantra||'';
+    darshanEl.style.setProperty('--lamp',g.light);
+    renderSongs(g);
+    window.scrollTo(0,0);
+    $('dName').focus({preventScroll:true});
+  } else {
+    fromHome=false;
+    window.scrollTo(0,homeScroll);
+    niches[last].focus({preventScroll:true});
+  }
+  highlight();sizePlayer();
+}
+function renderSongs(g){
+  const box=$('dSongs');box.replaceChildren();
+  flat.forEach((song,idx)=>{
+    if(song.god!==g.id)return;
+    const row=document.createElement('button');row.className='song';row.dataset.i=idx;
+    row.innerHTML='<span class="s-ico"></span><span class="s-title"></span>';
+    row.querySelector('.s-title').textContent=song.title;
+    row.onclick=()=>playIndex(idx);
+    box.appendChild(row);
+  });
+  if(!box.children.length){
+    const e=document.createElement('p');e.className='empty';e.textContent='ఇక్కడ పాటలు చేర్చబడతాయి';box.appendChild(e);
+  }
+}
+$('back').onclick=()=>{
+  if(fromHome)history.back();
+  else{history.replaceState(null,'',location.pathname+location.search);route();}
+};
+$('np').onclick=()=>{if(current>-1)openGod(flat[current].god);};
+window.addEventListener('hashchange',route);
+
+/* keeps the last item clear of the player, whatever its height */
+function sizePlayer(){document.documentElement.style.setProperty('--player',barEl.offsetHeight+'px');}
+window.addEventListener('resize',sizePlayer);
+
 /* ---------------- playback ---------------- */
-function rows(){return[...document.querySelectorAll('.song')];}
 function highlight(){
-  rows().forEach(r=>{
+  const playing=current>-1&&!audio.paused;
+  document.querySelectorAll('.song').forEach(r=>{
     const on=+r.dataset.i===current;
     r.classList.toggle('playing',on);
-    const ico=r.querySelector('.s-ico');
-    if(on&&!audio.paused){ico.innerHTML='<div class="eq"><span></span><span></span><span></span><span></span></div>';}
-    else{ico.textContent=on?'❚❚':'▶';}
+    if(on)r.setAttribute('aria-current','true');else r.removeAttribute('aria-current');
+    r.querySelector('.s-ico').innerHTML=on&&playing?EQ:PLAY;
   });
-  npEmblem.classList.toggle('spin',current>-1&&!audio.paused);
+  gods.forEach(g=>niches[g.id].classList.toggle('lit',current>-1&&flat[current].god===g.id));
+  document.body.classList.toggle('is-playing',playing);
+  document.body.classList.toggle('own-song',current>-1&&flat[current].god===shown);
+  ppEl.innerHTML=playing?PAUSE:PLAY;
+  ppEl.setAttribute('aria-label',playing?'ఆపండి':'వినండి');
+}
+function progress(){
+  const p=audio.duration?audio.currentTime/audio.duration:0;
+  seekEl.value=p*100;barEl.style.setProperty('--p',p);
+  curEl.textContent=fmt(audio.currentTime);durEl.textContent=fmt(audio.duration);
 }
 function playIndex(i){
   if(i<0||i>=flat.length)return;
@@ -362,24 +589,25 @@ function playIndex(i){
   current=i;const song=flat[i];audio.src=song.file;audio.play().catch(()=>{});
   nowEl.textContent=song.title;
   const g=godById[song.god];
-  npSub.textContent=g?g.te:'భక్తి పాటలు';
-  if(g&&hasPhoto.has(g.id)){npEmblem.innerHTML='<img src="images/'+g.id+'.jpg" alt="'+g.te+'">';}
-  else if(g){npEmblem.innerHTML=emblem(g);}
+  npSub.textContent=g.te;
+  showPhoto(npEmblem,g,g.zoom);
+  barEl.hidden=false;
   updateMediaSession(song,g);
-  highlight();
+  progress();highlight();sizePlayer();
+  if(song.god===shown)offerFlowers();
 }
-document.getElementById('prev').onclick=()=>{if(flat.length)playIndex((current-1+flat.length)%flat.length);};
-document.getElementById('next').onclick=()=>{if(flat.length)playIndex((current+1)%flat.length);};
-ppEl.onclick=()=>{if(current===-1){if(flat.length)playIndex(0);}else{audio.paused?audio.play().catch(()=>{}):audio.pause();}};
+$('prev').onclick=()=>{if(flat.length)playIndex((current-1+flat.length)%flat.length);};
+$('next').onclick=()=>{if(flat.length)playIndex((current+1)%flat.length);};
+ppEl.onclick=()=>{if(current>-1)playIndex(current);};
 
 audio.addEventListener('ended',()=>{if(current<flat.length-1)playIndex(current+1);else highlight();});
-audio.addEventListener('play',()=>{ppEl.textContent='❚❚';highlight();});
-audio.addEventListener('pause',()=>{ppEl.textContent='▶';highlight();});
-audio.addEventListener('timeupdate',()=>{
-  if(audio.duration){seekEl.value=(audio.currentTime/audio.duration)*100;
-    curEl.textContent=fmt(audio.currentTime);durEl.textContent=fmt(audio.duration);}
-});
-seekEl.addEventListener('input',()=>{if(audio.duration)audio.currentTime=(seekEl.value/100)*audio.duration;});
+audio.addEventListener('play',highlight);
+audio.addEventListener('pause',highlight);
+audio.addEventListener('timeupdate',progress);
+audio.addEventListener('loadedmetadata',progress);
+seekEl.addEventListener('input',()=>{if(audio.duration){audio.currentTime=(seekEl.value/100)*audio.duration;progress();}});
+
+route();
 
 /* ---------- lock-screen / notification controls (Media Session) ---------- */
 function updateMediaSession(song,g){
