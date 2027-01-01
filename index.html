@@ -88,7 +88,13 @@
 
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:34px 20px;}
   .niche{display:block;width:100%;text-align:center;align-self:start;}
-  .niche:first-child{grid-column:1/-1;width:min(74%,320px);justify-self:center;}
+  .niche.main{grid-column:1/-1;width:min(62%,320px,36svh);min-width:170px;justify-self:center;}
+  .niche.small{grid-column:1/-1;width:auto;justify-self:center;display:flex;align-items:center;gap:16px;text-align:left;margin:-8px 0 -20px;}
+  .niche.small .arch{width:76px;}
+  .niche.small .arch .pic{inset:4px;}
+  .niche.small .name{margin-top:0;}
+  .niche.solo{grid-column:1/-1;width:calc(50% - 10px);justify-self:center;}   /* an odd last one sits in the middle */
+  .dayline{grid-column:1/-1;text-align:center;font-family:var(--display);font-size:22px;line-height:1.5;color:#f3cf85;margin-bottom:-22px;}
   .arch{position:relative;display:block;aspect-ratio:4/5;}
   .arch .pic{position:absolute;inset:6px;clip-path:url(#arch);background:var(--stone-2);overflow:hidden;}
   .pic img{width:100%;height:100%;display:block;object-fit:cover;
@@ -97,17 +103,27 @@
   .arch .line{position:absolute;inset:0;width:100%;height:100%;overflow:visible;
     fill:none;stroke:var(--gold);stroke-width:1.25;opacity:.65;transition:opacity .4s;}
   .niche:hover .line,.niche:active .line{opacity:1;}
-  /* lamp light behind an arch: today's deity, and stronger for the one playing.
+  /* lamp light behind the arch of the deity who is playing.
      Always amber, since the darker deity colours vanish against the stone */
-  .arch::before{content:"";position:absolute;inset:-17% -20%;opacity:0;transition:opacity .8s;pointer-events:none;
+  .arch::before{content:"";position:absolute;z-index:-1;inset:-17% -20%;opacity:0;transition:opacity .8s;pointer-events:none;
     background:radial-gradient(closest-side,rgba(255,184,82,.95) 45%,rgba(240,150,50,.42) 72%,transparent);}
-  .niche.today .arch::before{opacity:.6;}
   .niche.lit .arch::before{opacity:.95;}
-  .niche.today .line{opacity:1;stroke:#f3cf85;stroke-width:2;filter:drop-shadow(0 0 5px rgba(255,184,82,.9));}
-  .today-tag{color:#f3cf85;font-weight:600;}
   .niche.lit .line{opacity:1;stroke:#ffe0a0;stroke-width:3.5;filter:drop-shadow(0 0 9px rgba(255,184,82,1));}
+  /* ---------- the day's deity: golden rays, a garland and burning lamps ---------- */
+  .niche.shrine .arch::before{inset:-30% -52%;opacity:1;animation:rays 3s ease-out both;
+    background:
+      radial-gradient(closest-side,rgba(255,184,82,.75) 40%,rgba(240,150,50,.25) 68%,transparent 88%),
+      repeating-conic-gradient(rgba(255,205,120,.5) 0 1.2deg,transparent 3.2deg 6.8deg,rgba(255,205,120,.5) 9deg);
+    -webkit-mask-image:radial-gradient(closest-side,#000 45%,transparent);mask-image:radial-gradient(closest-side,#000 45%,transparent);}
+  @keyframes rays{from{opacity:0;transform:scale(.55);}to{opacity:1;transform:none;}}
+  .niche.shrine .line{opacity:1;stroke:#f3cf85;stroke-width:2;}
+  .garland{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;
+    filter:drop-shadow(0 2px 2px rgba(0,0,0,.55));}
+  .niche.shrine .diya{width:46px;}
+  .niche.shrine .diya.l{left:-56px;} .niche.shrine .diya.r{right:-56px;}
+
   .name{display:block;font-family:var(--display);font-size:22px;line-height:1.4;margin-top:12px;}
-  .niche:first-child .name{font-size:28px;}
+  .niche.main .name{font-size:28px;margin-inline:-56px;}
   .count{display:block;font-size:16px;color:var(--sandal-2);}
   .niche.lit .count{color:var(--gold);}
   .sig{text-align:center;color:var(--sandal-2);font-size:16px;margin-top:56px;}
@@ -133,6 +149,8 @@
   .own-song .flame{transform:scale(.5);} .own-song .halo{opacity:.35;}
   .own-song.is-playing .flame{transform:scale(1);} .own-song.is-playing .halo{opacity:1;}
   .own-song.is-playing .flame path{transform-origin:30px 36px;animation:flicker 2.6s ease-in-out infinite;}
+  .shrine .flame{transform:scale(1);} .shrine .halo{opacity:1;}
+  .shrine .flame path{transform-origin:30px 36px;animation:flicker 2.6s ease-in-out infinite;}
   .diya.r .flame path{animation-delay:-1.1s !important;}
   @keyframes flicker{0%,100%{transform:none;}30%{transform:scale(.95,1.06) skewX(1.5deg);}65%{transform:scale(1.03,.94) skewX(-2deg);}}
 
@@ -223,6 +241,14 @@
       <stop offset=".42" stop-color="#f8e3a6"/><stop offset=".62" stop-color="#b98436"/><stop offset="1" stop-color="#4f3110"/>
     </linearGradient>
     <radialGradient id="halo"><stop offset="0" stop-color="#f3a63a" stop-opacity=".55"/><stop offset="1" stop-color="#f3a63a" stop-opacity="0"/></radialGradient>
+    <symbol id="marigold" viewBox="-10 -10 20 20" overflow="visible">
+      <g fill="#cf7218"><circle cx="0" cy="-5.500" r="4.500"/><circle cx="5.200" cy="-1.700" r="4.500"/><circle cx="3.200" cy="4.500" r="4.500"/><circle cx="-3.200" cy="4.500" r="4.500"/><circle cx="-5.200" cy="-1.700" r="4.500"/></g>
+      <circle r="6.200" fill="#ee9f2d"/><circle r="3.400" fill="#f9c04f"/><circle r="1.300" fill="#b9640f"/>
+    </symbol>
+    <symbol id="jasmine" viewBox="-10 -10 20 20" overflow="visible">
+      <g fill="#fbf5e6"><circle cx="0" cy="-5" r="4"/><circle cx="4.800" cy="-1.500" r="4"/><circle cx="3" cy="4.200" r="4"/><circle cx="-3" cy="4.200" r="4"/><circle cx="-4.800" cy="-1.500" r="4"/></g>
+      <circle r="2.200" fill="#d9c27a"/>
+    </symbol>
     <symbol id="bell" viewBox="0 0 48 62" overflow="visible">
       <g class="clapper"><path d="M24 40V54" stroke="#8a5f24" stroke-width="2.5"/><circle cx="24" cy="56" r="4.5" fill="url(#brass)"/></g>
       <circle cx="24" cy="5" r="3.8" fill="none" stroke="#c9a45c" stroke-width="2.2"/>
@@ -256,22 +282,8 @@
   <main id="darshan" hidden>
     <div class="lamp"></div>
     <button class="back" id="back"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg>వెనుకకు</button>
-    <div class="altar">
+    <div class="altar" id="altar">
       <div class="hero"><div class="pic" id="dPic"></div></div>
-      <svg class="diya l" viewBox="0 0 60 80" aria-hidden="true">
-        <circle class="halo" cx="30" cy="24" r="46" fill="url(#halo)"/>
-        <g class="flame"><path fill="#f08a24" d="M30 2C38 14 41 23 37 31C34 37 26 37 23 31C19 23 22 14 30 2Z"/><path fill="#ffe9a8" d="M30 15C34 22 35 27 33 31C31.500 34 28.500 34 27 31C25 27 26 22 30 15Z"/></g>
-        <path stroke="#e8dcc4" stroke-width="2.4" stroke-linecap="round" d="M30 34V41"/>
-        <path fill="url(#brass)" d="M4 38Q30 47 56 38C54 51 45 57 34 58C33 63 35 67 45 71V76H15V71C25 67 27 63 26 58C15 57 6 51 4 38Z"/>
-        <path fill="none" stroke="#5a3a12" stroke-opacity=".7" stroke-width="1.1" d="M8 46Q30 54 52 46M16 72H44"/>
-      </svg>
-      <svg class="diya r" viewBox="0 0 60 80" aria-hidden="true">
-        <circle class="halo" cx="30" cy="24" r="46" fill="url(#halo)"/>
-        <g class="flame"><path fill="#f08a24" d="M30 2C38 14 41 23 37 31C34 37 26 37 23 31C19 23 22 14 30 2Z"/><path fill="#ffe9a8" d="M30 15C34 22 35 27 33 31C31.500 34 28.500 34 27 31C25 27 26 22 30 15Z"/></g>
-        <path stroke="#e8dcc4" stroke-width="2.4" stroke-linecap="round" d="M30 34V41"/>
-        <path fill="url(#brass)" d="M4 38Q30 47 56 38C54 51 45 57 34 58C33 63 35 67 45 71V76H15V71C25 67 27 63 26 58C15 57 6 51 4 38Z"/>
-        <path fill="none" stroke="#5a3a12" stroke-opacity=".7" stroke-width="1.1" d="M8 46Q30 54 52 46M16 72H44"/>
-      </svg>
     </div>
     <div class="petals" id="petals" aria-hidden="true"></div>
     <div class="inner">
@@ -312,7 +324,8 @@
      heroZoom : the same, for the large darshan photo
      mantra   : shown under the name
      light    : colour of the glow around this deity (red,green,blue)
-     day      : their weekday, 0 = Sunday ... 6 = Saturday (leave out for none)
+     day      : their weekday, 0 = Sunday ... 6 = Saturday (leave out for none).
+                On that day they take the main shrine at the top of the home page
    ========================================================= */
 const gods = [
   { id:"ganesha", te:"గణేశుడు",          pos:"50% 5%",
@@ -450,21 +463,65 @@ gods.forEach(g=>{
   b.querySelector('.count').textContent=list.length===0?'పాటలు త్వరలో':list.length===1?'1 పాట':list.length+' పాటలు';
   b.onclick=()=>openGod(g.id);
   niches[g.id]=b;
-  catsEl.appendChild(b);
 });
 
-/* ---------------- deity of the day ---------------- */
-function markToday(){
-  const day=new Date().getDay();
-  gods.forEach(g=>{
-    const n=niches[g.id],on=g.day===day,count=n.querySelector('.count');
-    n.classList.toggle('today',on);
-    const tag=n.querySelector('.today-tag');if(tag)tag.remove();
-    if(on){const t=document.createElement('span');t.className='today-tag';t.textContent='ఈ రోజు · ';count.prepend(t);}
-  });
+/* ---------------- lamps and garland ---------------- */
+const diya=side=>`<svg class="diya ${side}" viewBox="0 0 60 80" aria-hidden="true">
+        <circle class="halo" cx="30" cy="24" r="46" fill="url(#halo)"/>
+        <g class="flame"><path fill="#f08a24" d="M30 2C38 14 41 23 37 31C34 37 26 37 23 31C19 23 22 14 30 2Z"/><path fill="#ffe9a8" d="M30 15C34 22 35 27 33 31C31.500 34 28.500 34 27 31C25 27 26 22 30 15Z"/></g>
+        <path stroke="#e8dcc4" stroke-width="2.4" stroke-linecap="round" d="M30 34V41"/>
+        <path fill="url(#brass)" d="M4 38Q30 47 56 38C54 51 45 57 34 58C33 63 35 67 45 71V76H15V71C25 67 27 63 26 58C15 57 6 51 4 38Z"/>
+        <path fill="none" stroke="#5a3a12" stroke-opacity=".7" stroke-width="1.1" d="M8 46Q30 54 52 46M16 72H44"/>
+</svg>`;
+$('altar').insertAdjacentHTML('beforeend',diya('l')+diya('r'));
+
+/* flowers strung along the arch outline (#archPath, drawn here 100 wide and 125 high) */
+function garland(){
+  const curve=(a,b,c,d)=>Array.from({length:60},(_,i)=>{const t=i/60,u=1-t;
+    return [0,1].map(k=>u*u*u*a[k]+3*u*u*t*b[k]+3*u*t*t*c[k]+t*t*t*d[k]);});
+  const line=[...curve([50,0],[47,5.6],[40,9.4],[30,13.1]),...curve([30,13.1],[15,18.75],[0,25],[0,45]),[0,45],[0,82]];
+  const flower=(x,y,size,kind)=>`<use href="#${kind}" x="${(x-size/2).toFixed(1)}" y="${(y-size/2).toFixed(1)}" width="${size}" height="${size}"/>`;
+  const gap=4.9;let side='',n=0,next=gap,walked=0;
+  for(let i=1;i<line.length;i++){
+    const [x0,y0]=line[i-1],[x1,y1]=line[i],d=Math.hypot(x1-x0,y1-y0);
+    while(d&&next<=walked+d){
+      const t=(next-walked)/d;n++;
+      side+=n%3===0?flower(x0+(x1-x0)*t,y0+(y1-y0)*t,5.4,'jasmine'):flower(x0+(x1-x0)*t,y0+(y1-y0)*t,6.8,'marigold');
+      next+=gap;
+    }
+    walked+=d;
+  }
+  side+=flower(0,86,9,'marigold')+flower(0,92,5.4,'jasmine')+flower(0,96,4.2,'jasmine');   // tassel
+  return `<svg class="garland" viewBox="0 0 100 125" aria-hidden="true">${side}<g transform="translate(100) scale(-1 1)">${side}</g>${flower(50,0,9.5,'marigold')}</svg>`;
 }
-markToday();
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)markToday();});
+
+/* ---------------- home order: Ganesha, the day's deity, then the rest ---------------- */
+const WEEKDAYS=['ఆదివారం','సోమవారం','మంగళవారం','బుధవారం','గురువారం','శుక్రవారం','శనివారం'];
+let arrangedFor=-1;
+function arrangeHome(){
+  const day=new Date().getDay();
+  if(day===arrangedFor)return;
+  arrangedFor=day;
+  const first=gods[0],today=gods.find(g=>g.day===day),main=today||first;
+  gods.forEach(g=>{
+    const n=niches[g.id];
+    n.classList.remove('main','small','solo','shrine');
+    n.querySelectorAll('.garland,.diya').forEach(e=>e.remove());
+  });
+  const order=[],rest=gods.filter(g=>g!==first&&g!==main).map(g=>niches[g.id]);
+  if(main!==first){niches[first.id].classList.add('small');order.push(niches[first.id]);}
+  const m=niches[main.id];m.classList.add('main');
+  if(today){
+    const line=document.createElement('p');line.className='dayline';line.textContent=WEEKDAYS[day]+' · నేటి దైవం';
+    order.push(line);
+    m.classList.add('shrine');
+    m.querySelector('.arch').insertAdjacentHTML('beforeend',garland()+diya('l')+diya('r'));
+  }
+  if(rest.length%2)rest[rest.length-1].classList.add('solo');
+  catsEl.replaceChildren(...order,m,...rest);
+}
+arrangeHome();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)arrangeHome();});
 
 /* ---------------- temple bells: ring only when tapped ---------------- */
 let bellCtx=null;
