@@ -322,6 +322,8 @@
      pos      : the point of the photo to keep in view (across, down)
      zoom     : how far to zoom into the photo in the home arches
      heroZoom : the same, for the large darshan photo
+     heroPos  : pos for the large darshan photo, when it needs its own
+     unit     : what to count, one and many (leave out for పాట / పాటలు)
      mantra   : shown under the name
      light    : colour of the glow around this deity (red,green,blue)
      day      : their weekday, 0 = Sunday ... 6 = Saturday (leave out for none).
@@ -349,7 +351,9 @@ const gods = [
   { id:"sathyasai", te:"శ్రీ సత్యసాయి బాబా", pos:"50% 50%", zoom:1.1, heroZoom:1.08,
     mantra:"ఓం శ్రీ సాయిరాం", light:"245,132,62", day:4 },
   { id:"ayyappa", te:"శ్రీ అయ్యప్ప స్వామి", pos:"50% 20%", zoom:1.15,
-    mantra:"ఓం స్వామియే శరణం అయ్యప్ప", light:"240,176,64" }
+    mantra:"ఓం స్వామియే శరణం అయ్యప్ప", light:"240,176,64" },
+  { id:"gita", te:"శ్రీమద్భగవద్గీత", pos:"50% 42%", heroPos:"50% 82%", unit:["అధ్యాయం","అధ్యాయాలు"],
+    mantra:"ఓం నమో భగవతే వాసుదేవాయ", light:"238,150,44" }
 ];
 
 /* =========================================================
@@ -378,6 +382,7 @@ const songs = [
   { god:"ayyappa", title:"భగవాన్ శరణం భగవతి శరణం", file:"ayyappa-01.mp3" },
   { god:"ayyappa", title:"మల్లెపూల పల్లకి", file:"ayyappa-02.mp3" },
   { god:"ayyappa", title:"హరివరాసనం", file:"ayyappa-03.mp3" },
+  { god:"gita", title:"2వ అధ్యాయం: సాంఖ్య యోగం", file:"gita-02.mp3" },
   // (add more songs above this line)
 ];
 
@@ -450,8 +455,8 @@ $('prev').innerHTML=PREV;$('next').innerHTML=NEXT;ppEl.innerHTML=PLAY;
 function fmt(t){if(!isFinite(t))return"0:00";const m=Math.floor(t/60),s=Math.floor(t%60);return m+":"+(s<10?"0":"")+s;}
 
 /* puts a deity's photo (or the emblem, if there is no photo) into a box */
-function showPhoto(box,g,zoom){
-  box.style.setProperty('--pos',g.pos||'50% 20%');
+function showPhoto(box,g,zoom,pos=g.pos){
+  box.style.setProperty('--pos',pos||'50% 20%');
   box.style.setProperty('--zoom',zoom||1);
   const img=new Image();img.alt='';
   img.onload=()=>hasPhoto.add(g.id);
@@ -471,7 +476,7 @@ gods.forEach(g=>{
     $('archPath').getAttribute('d')+'"/></svg></span><span class="name"></span><span class="count"></span>';
   showPhoto(b.querySelector('.pic'),g,g.zoom);
   b.querySelector('.name').textContent=g.te;
-  b.querySelector('.count').textContent=list.length===0?'పాటలు త్వరలో':list.length===1?'1 పాట':list.length+' పాటలు';
+  b.querySelector('.count').textContent=list.length===0?'త్వరలో':list.length+' '+(g.unit||['పాట','పాటలు'])[list.length===1?0:1];
   b.onclick=()=>openGod(g.id);
   niches[g.id]=b;
 });
@@ -592,7 +597,7 @@ function route(){
   homeEl.hidden=!!g;darshanEl.hidden=!g;
   document.body.classList.toggle('in-darshan',!!g);
   if(g){
-    showPhoto($('dPic'),g,g.heroZoom);
+    showPhoto($('dPic'),g,g.heroZoom,g.heroPos||g.pos);
     $('dName').textContent=g.te;
     $('dMantra').textContent=g.mantra||'';
     darshanEl.style.setProperty('--lamp',g.light);
