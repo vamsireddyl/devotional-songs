@@ -214,6 +214,7 @@
   .seek::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-10px;border-radius:50%;background:var(--sandal);}
   .seek::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:var(--sandal);}
 
+  .settling .bar,.settling .song{pointer-events:none;}
   .in-darshan .thin{display:none;}
   .in-darshan .bar-inner{display:block;padding:10px 20px 12px;}
   .in-darshan .np{width:100%;}
@@ -353,7 +354,9 @@ const gods = [
   { id:"ayyappa", te:"శ్రీ అయ్యప్ప స్వామి", pos:"50% 20%", zoom:1.15,
     mantra:"ఓం స్వామియే శరణం అయ్యప్ప", light:"240,176,64" },
   { id:"gita", te:"శ్రీమద్భగవద్గీత", pos:"50% 42%", heroPos:"50% 82%", unit:["అధ్యాయం","అధ్యాయాలు"],
-    mantra:"ఓం నమో భగవతే వాసుదేవాయ", light:"238,150,44" }
+    mantra:"ఓం నమో భగవతే వాసుదేవాయ", light:"238,150,44" },
+  { id:"mantras", te:"పవిత్ర మంత్రాలు", pos:"50% 36%", heroPos:"50% 54%", unit:["మంత్రం","మంత్రాలు"],
+    mantra:"ఓం శాంతిః శాంతిః శాంతిః", light:"72,118,255" }
 ];
 
 /* =========================================================
@@ -383,6 +386,7 @@ const songs = [
   { god:"ayyappa", title:"మల్లెపూల పల్లకి", file:"ayyappa-02.mp3" },
   { god:"ayyappa", title:"హరివరాసనం", file:"ayyappa-03.mp3" },
   { god:"gita", title:"2వ అధ్యాయం: సాంఖ్య యోగం", file:"gita-02.mp3" },
+  { god:"mantras", title:"శివ ధ్యాన మంత్రం", file:"mantra-01.mp3" },
   // (add more songs above this line)
 ];
 
@@ -618,7 +622,7 @@ function renderSongs(g){
     const row=document.createElement('button');row.className='song';row.dataset.i=idx;
     row.innerHTML='<span class="s-ico"></span><span class="s-title"></span>';
     row.querySelector('.s-title').textContent=song.title;
-    row.onclick=()=>playIndex(idx);
+    row.onclick=()=>{playIndex(idx);settle();};
     box.appendChild(row);
   });
   if(!box.children.length){
@@ -631,6 +635,14 @@ $('back').onclick=()=>{
 };
 $('np').onclick=()=>{if(current>-1)openGod(flat[current].god);};
 window.addEventListener('hashchange',route);
+
+/* the player appears right under a finger that has just tapped a song, so a double tap
+   could press its buttons or pause the song: ignore taps on both for a moment */
+let settling;
+function settle(){
+  document.body.classList.add('settling');clearTimeout(settling);
+  settling=setTimeout(()=>document.body.classList.remove('settling'),500);
+}
 
 /* keeps the last item clear of the player, whatever its height */
 function sizePlayer(){document.documentElement.style.setProperty('--player',barEl.offsetHeight+'px');}
